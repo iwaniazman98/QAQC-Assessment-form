@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BHR QA/QC Assessment Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+<style>:root{--pink:#FBD3E0;--pink2:#F4A6C4;--purple:#E3D7F7;--purple2:#B9A3E3;--blue:#D3E7FA;--blue2:#9CC8F0;--yellow:#FFF3BF;--yellow2:#F6DD7C;--ink:#4A3B5C;--mute:#8B7F9B;--line:#EADFF3;--bg1:#FFF7FB;--bg2:#F5F1FD;--card:#fff;
+--g0:#FBD3E0;--g1:#E3D7F7;--g2:#D3E7FA;--g3:#FFF3BF;--g4:#F6D9F0;--g5:#D7DDF8;--g6:#FFE9B8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Century Gothic","CenturyGothic","URW Gothic","Questrial","Poppins",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#F1F7FE);min-height:100vh;font-size:14px;line-height:1.45}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:.3px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo{width:28px;height:28px;border-radius:9px;background:conic-gradient(from 200deg,var(--pink2),var(--purple2),var(--blue2),var(--yellow2),var(--pink2));display:inline-block}
+#nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+#nav button{border:0;background:transparent;font:inherit;color:var(--mute);padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#nav button.on{background:var(--purple);color:var(--ink);font-weight:700}
+#nav button i{font-style:normal;margin-left:6px;background:var(--pink);color:var(--ink);border-radius:999px;padding:0 7px;font-size:11px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 70px}
+.hero{padding:22px 4px 6px}.hero h1{margin:0;font-size:26px;letter-spacing:.2px}.hero p{margin:4px 0 0;color:var(--mute)}.hero.sm h1{font-size:21px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0;box-shadow:0 6px 22px rgba(150,120,200,.07)}
+.panel h2{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:9px}.panel h3{font-size:14px;margin:18px 0 8px}
+.step{width:24px;height:24px;border-radius:50%;background:var(--pink);display:inline-grid;place-items:center;font-size:12px}
+.hint{color:var(--mute);font-size:12px;margin:10px 0 0}.warn{background:var(--yellow);padding:8px 12px;border-radius:10px;margin:10px 0}.empty{color:var(--mute);text-align:center;padding:18px}
+.scards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.scard{position:relative;border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:.15s;background:#fff}
+.scard input{position:absolute;opacity:0;pointer-events:none}
+.scard:hover{transform:translateY(-2px)}.scard.on{border-color:var(--purple2);background:linear-gradient(150deg,#fff,var(--purple))}
+.scard:nth-child(1).on{background:linear-gradient(150deg,#fff,var(--pink))}.scard:nth-child(3).on{background:linear-gradient(150deg,#fff,var(--blue))}
+.sl{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:1px}.sbig{font-size:44px;font-weight:700;line-height:1}.ssub{color:var(--mute);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chip{font-size:11px;padding:2px 9px;border-radius:999px;background:var(--purple);white-space:nowrap}
+.chip.tP{background:var(--pink)}.chip.tS{background:var(--blue)}.chip.tC{background:var(--yellow)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mute)}
+input,select{font:inherit;color:var(--ink);padding:9px 11px;border:1.5px solid var(--line);border-radius:11px;background:#FFFEFF;min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px var(--purple)}
+label.chk{flex-direction:row;align-items:center;gap:8px;align-self:end;padding:9px 0}label.chk input{width:18px;height:18px;accent-color:#B9A3E3}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}.row.end{justify-content:flex-end}
+.btn{font:inherit;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:12px;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--purple)}.btn.primary{background:linear-gradient(135deg,var(--pink2),var(--purple2));border:0;color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(90,50,120,.25)}
+.btn.primary:hover{filter:brightness(1.05)}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.file{cursor:pointer}
+.link{border:0;background:none;color:#7A5BC4;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+.mini{font:inherit;font-size:11px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:3px 9px;border-radius:999px;cursor:pointer}
+.mini:hover{background:var(--yellow)}.mini.ghost{color:var(--mute)}.mini.danger{background:var(--pink);border-color:var(--pink2)}
+/* summary bar */
+.sumbar{position:sticky;top:52px;z-index:15;display:grid;grid-template-columns:auto auto 1fr;gap:6px 22px;align-items:center;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:10px 18px;box-shadow:0 8px 24px rgba(150,120,200,.12)}
+.sb-unit{font-weight:700;font-size:17px}.sb-sub{color:var(--mute);font-size:11px}.big{font-size:30px;font-weight:700;line-height:1;background:linear-gradient(135deg,#E36FA0,#8B6FD6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink2),var(--purple2),var(--blue2));border-radius:99px;transition:width .25s}.bar.sm{width:90px}
+.pills{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.pill{font-size:10.5px;padding:3px 9px;border-radius:999px;display:inline-flex;gap:6px;align-items:center}.pill b{font-weight:700}
+.g0{--c:var(--g0)}.g1{--c:var(--g1)}.g2{--c:var(--g2)}.g3{--c:var(--g3)}.g4{--c:var(--g4)}.g5{--c:var(--g5)}.g6{--c:var(--g6)}
+.pill,.df{background:var(--c)}
+.info summary{cursor:pointer;font-weight:700}.info[open] summary{margin-bottom:12px}
+.legend{color:var(--mute);font-size:12px;margin:14px 2px 6px}.lg{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;border:1px solid var(--line);font-size:12px}.lg.ok{background:var(--blue);color:#2D6A9F}.lg.x{background:var(--pink);color:#B03A6B}
+/* location card */
+.loc{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0;overflow:hidden;box-shadow:0 6px 22px rgba(150,120,200,.07)}
+.loc>header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,var(--pink),var(--purple) 60%,var(--blue));flex-wrap:wrap}
+.num{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.lname{font-weight:700;background:rgba(255,255,255,.7);border:0;width:170px;padding:6px 10px}select{padding:6px 8px;border-radius:9px;background:rgba(255,255,255,.8)}
+.ls{font-weight:700;padding:2px 11px;border-radius:99px;background:#fff;font-size:13px}.ls.lo{background:#fff;color:#C0407A}.ls.hi{color:#2D6A9F}.la{margin-left:auto;display:flex;gap:6px}
+.lbody{padding:10px 12px 14px;display:grid;gap:8px}
+.grp{background:color-mix(in srgb,var(--c) 38%,#fff);border-radius:14px;padding:6px 8px;display:grid;gap:6px}
+.grow{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:stretch}
+.gl{display:flex;flex-direction:column;justify-content:center;gap:4px;font-size:11.5px;letter-spacing:.4px}.gl b{display:inline-block;background:var(--c);padding:3px 9px;border-radius:9px;align-self:flex-start}.gb{display:flex;gap:4px;flex-wrap:wrap}
+.cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cell{font:inherit;border:1.5px dashed #D9CDEA;background:#fff;border-radius:11px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5px 3px 4px;cursor:pointer;color:var(--ink);transition:transform .08s,background .12s;-webkit-tap-highlight-color:transparent}
+.cell small{font-size:10px;line-height:1.15;text-align:center;color:var(--mute);hyphens:auto;overflow-wrap:anywhere}.cell span{font-size:20px;line-height:1;color:#C9BFD8}
+.cell:active{transform:scale(.94)}.cell.sok{background:var(--blue);border:1.5px solid var(--blue2)}.cell.sok span{color:#2D6A9F;font-weight:700}.cell.sx{background:var(--pink);border:1.5px solid var(--pink2)}.cell.sx span{color:#B03A6B;font-weight:700}
+.cell.sok small,.cell.sx small{color:var(--ink)}
+.cell:focus-visible{outline:3px solid var(--purple2);outline-offset:1px}
+.grp.na{grid-template-columns:118px 1fr auto;align-items:center;background:#F1EDF5;opacity:.85}.nat{color:var(--mute);font-size:12px}
+/* tables */
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);text-align:left;padding:8px;border-bottom:2px solid var(--line)}td{padding:9px 8px;border-bottom:1px solid var(--line)}td.num{font-weight:700}.acts{display:flex;gap:5px;justify-content:flex-end}.tag{font-size:10px;background:var(--yellow);padding:1px 7px;border-radius:99px;margin-left:5px}
+/* analysis */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}.kpi{border-radius:18px;padding:14px 16px;display:flex;flex-direction:column}.kpi small{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.8px}.kpi b{font-size:26px}.kpi em{font-style:normal;font-size:12px;color:var(--mute)}
+.k0{background:var(--pink)}.k1{background:var(--blue)}.k2{background:var(--yellow)}.k3{background:var(--purple)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}.two>.panel{margin:0}
+.br{display:grid;grid-template-columns:minmax(110px,1.1fr) 1.6fr minmax(78px,auto);gap:10px;align-items:center;margin:7px 0;font-size:12.5px}.bl{display:flex;align-items:center;gap:6px;min-width:0}.bt{height:12px;background:#F3EEF8;border-radius:99px;overflow:hidden}.bt i{display:block;height:100%;border-radius:99px}.bv{font-weight:700;text-align:right;white-space:nowrap}.bv small{font-weight:400;color:var(--mute);font-size:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;border:1px solid rgba(0,0,0,.08)}
+.uchart{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding:4px 2px 2px}.uc{display:flex;flex-direction:column;align-items:center;min-width:44px;flex:1}.ucb{height:150px;width:100%;display:flex;align-items:flex-end;background:#F7F3FB;border-radius:10px;overflow:hidden}.ucb i{display:block;width:100%;border-radius:10px 10px 0 0}.ucv{font-size:11px;font-weight:700;margin-bottom:3px}.ucl{font-size:10px;color:var(--mute);margin-top:4px;white-space:nowrap}
+.heatkey i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 3px 0 10px;vertical-align:-1px}
+.sel{flex-direction:row;align-items:center;gap:10px;margin-bottom:12px}
+.dl{margin:8px 0;padding:8px 10px;background:#FCFAFE;border-radius:12px;border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dl b{margin-right:6px}.df{font-size:11px;padding:3px 9px;border-radius:99px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}#toast.err{background:#B03A6B}
+@media(max-width:640px){.sumbar{grid-template-columns:1fr auto;top:50px}.sb-prog{grid-column:1/-1}.grow{grid-template-columns:1fr}.gl{flex-direction:row;align-items:center;justify-content:space-between}.grp.na{grid-template-columns:1fr auto}.grp.na .gl{grid-column:1/-1}.lname{width:130px}.cell{min-height:60px}.br{grid-template-columns:1fr 1.2fr 64px}.la{margin-left:0;width:100%}}
+</style></head><body>
+<header class="top"><div class="brand"><span class="logo"></span>BHR · QA/QC</div><nav id="nav"></nav></header>
+<main id="app"></main><div id="toast" role="status"></div>
+<script>const DATA={"styles":[{"l":"thin","r":"","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"left","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"","b":"","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"right","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"left","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"","b":"","bold":false,"sz":11.0,"h":"","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"","b":"","bold":true,"sz":12.0,"h":"","v":"center","wrap":true,"rot":0,"fmt":"General"},{"l":"","r":"","t":"","b":"","bold":true,"sz":14.0,"h":"","v":"center","wrap":true,"rot":0,"fmt":"General"},{"l":"thin","r":"","t":"thin","b":"thin","bold":false,"sz":10.0,"h":"left","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"thin","b":"thin","bold":false,"sz":14.0,"h":"","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":14.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"","b":"","bold":false,"sz":14.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"thin","b":"","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"thin","b":"","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"medium","r":"medium","t":"medium","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"medium","b":"thin","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"medium","t":"medium","b":"thin","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"medium","r":"","t":"medium","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"medium","t":"medium","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"medium","r":"thin","t":"medium","b":"medium","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"medium","b":"","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"thin","t":"medium","b":"","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"thin","t":"medium","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"medium","t":"medium","b":"thin","bold":false,"sz":11.0,"h":"left","v":"center","wrap":false,"rot":0,"fmt":"@"},{"l":"","r":"","t":"","b":"","bold":false,"sz":11.0,"h":"center","v":"","wrap":false,"rot":90,"fmt":"General"},{"l":"thin","r":"","t":"","b":"","bold":false,"sz":11.0,"h":"center","v":"","wrap":false,"rot":90,"fmt":"General"},{"l":"thin","r":"medium","t":"","b":"","bold":false,"sz":11.0,"h":"center","v":"","wrap":false,"rot":90,"fmt":"General"},{"l":"medium","r":"","t":"","b":"","bold":false,"sz":11.0,"h":"center","v":"","wrap":false,"rot":90,"fmt":"General"},{"l":"medium","r":"","t":"","b":"","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"thin","t":"","b":"","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"medium","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"left","v":"center","wrap":false,"rot":0,"fmt":"@"},{"l":"","r":"medium","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"","t":"","b":"","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"medium","t":"","b":"","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"medium","t":"thin","b":"","bold":false,"sz":11.0,"h":"left","v":"center","wrap":false,"rot":0,"fmt":"@"},{"l":"","r":"medium","t":"thin","b":"","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"medium","r":"","t":"","b":"medium","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"","b":"medium","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"thin","t":"","b":"medium","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"medium","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"medium","t":"thin","b":"medium","bold":false,"sz":11.0,"h":"left","v":"center","wrap":false,"rot":0,"fmt":"@"},{"l":"","r":"","t":"thin","b":"medium","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"medium","t":"thin","b":"medium","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"medium","r":"thin","t":"","b":"medium","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"","t":"","b":"thin","bold":false,"sz":11.0,"h":"","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"thin","t":"","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"","b":"thin","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"thin","t":"","b":"thin","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"medium","r":"thin","t":"medium","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"medium","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"medium","t":"medium","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"medium","r":"thin","t":"","b":"","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"medium","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"medium","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"medium","r":"thin","t":"","b":"medium","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"","t":"thin","b":"medium","bold":false,"sz":11.0,"h":"","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"thin","t":"thin","b":"medium","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"thin","t":"thin","b":"medium","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"medium","r":"thin","t":"thin","b":"medium","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"medium","t":"thin","b":"medium","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"","t":"medium","b":"thin","bold":false,"sz":11.0,"h":"","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"thin","t":"thin","b":"","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"medium","r":"medium","t":"medium","b":"","bold":true,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"medium","t":"medium","b":"","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"medium","t":"","b":"","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"medium","r":"medium","t":"","b":"medium","bold":true,"sz":28.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"0.00%"},{"l":"","r":"","t":"","b":"","bold":false,"sz":11.0,"h":"right","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"medium","t":"","b":"medium","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"0.00%"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"right","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"center","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"center","v":"","wrap":false,"rot":0,"fmt":"0.00"},{"l":"","r":"","t":"","b":"","bold":false,"sz":11.0,"h":"center","v":"","wrap":false,"rot":0,"fmt":"0.00%"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":true,"rot":90,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":true,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":true,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":90,"fmt":"0.0\\ \"points\""},{"l":"thin","r":"thin","t":"","b":"","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"","b":"thin","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"","b":"","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"@"},{"l":"","r":"thin","t":"thin","b":"","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"","t":"","b":"thin","bold":false,"sz":11.0,"h":"","v":"","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"","b":"","bold":true,"sz":14.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"","b":"","bold":true,"sz":14.0,"h":"","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":true,"sz":14.0,"h":"left","v":"center","wrap":false,"rot":0,"fmt":"@"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":true,"sz":14.0,"h":"left","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"@"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":true,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"0.00"},{"l":"","r":"","t":"","b":"","bold":false,"sz":12.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"","b":"","bold":false,"sz":12.0,"h":"","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":12.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":true,"sz":12.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"0.00"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"right","v":"center","wrap":false,"rot":0,"fmt":"@"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":11.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"0.00"},{"l":"","r":"","t":"","b":"","bold":false,"sz":28.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"","r":"","t":"","b":"","bold":false,"sz":28.0,"h":"","v":"center","wrap":false,"rot":0,"fmt":"General"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":false,"sz":28.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"@"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":true,"sz":28.0,"h":"right","v":"center","wrap":false,"rot":0,"fmt":"0.00"},{"l":"thin","r":"thin","t":"thin","b":"thin","bold":true,"sz":28.0,"h":"center","v":"center","wrap":false,"rot":0,"fmt":"0.00%"}],"grid":{"1":[1,2,3,4,3,5,6,7,8,8,8,8,8,8,8,8,4,9,10,10,10,10,10,9,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,5],"2":[1,2,3,4,3,5,6,7,8,8,8,8,8,8,8,8,4,5,10,10,10,10,10,5,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,5],"3":[12,13,14,4,14,15,16,17,17,17,17,17,17,17,17,17,17,5,5,5,5,5,5,5,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,5],"4":[5,9,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"5":[5,9,5,5,5,5,5,18,19,19,19,20,21,19,19,19,19,18,19,19,19,20,22,19,19,19,20,21,19,19,19,19,18,19,19,19,20,22,19,19,19,20,5],"6":[23,24,25,26,27,19,20,28,29,29,29,30,31,29,29,29,29,31,29,29,29,30,28,29,29,29,30,28,29,29,29,30,28,29,29,29,30,28,29,29,29,30,5],"7":[32,0,33,34,35,8,36,0,37,37,37,38,32,37,37,37,37,32,37,37,37,38,0,37,37,37,38,0,37,37,37,38,0,37,37,37,38,0,37,37,37,38,5],"8":[32,0,33,39,40,17,41,0,37,37,37,38,32,37,37,37,37,32,37,37,37,38,0,37,37,37,38,0,37,37,37,38,0,37,37,37,38,0,37,37,37,38,5],"9":[42,43,44,45,46,47,48,0,37,37,37,38,32,37,37,37,37,32,37,37,37,38,0,37,37,37,38,0,37,37,37,38,0,37,37,37,38,0,37,37,37,38,5],"10":[49,50,51,51,52,53,54,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,5],"11":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"12":[58,59,34,34,3,8,4,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"13":[62,63,64,64,45,47,65,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,5],"14":[23,68,26,26,52,53,54,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,5],"15":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"16":[58,59,34,34,3,8,4,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"17":[62,63,64,64,45,47,65,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,5],"18":[23,68,26,26,52,53,54,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,5],"19":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"20":[58,59,34,34,3,8,4,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"21":[62,63,64,64,45,47,65,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,5],"22":[23,68,26,26,57,19,20,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,5],"23":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"24":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"25":[62,63,69,69,67,47,48,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,5],"26":[23,68,26,26,57,19,20,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,5],"27":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"28":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"29":[62,63,64,64,67,47,48,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,5],"30":[23,68,26,26,57,19,20,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,5],"31":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"32":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"33":[62,63,64,64,67,47,48,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,5],"34":[23,50,51,51,57,19,20,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,5],"35":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"36":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"37":[62,63,64,64,67,47,48,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,5],"38":[23,68,26,26,57,19,20,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,5],"39":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"40":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"41":[62,63,64,64,67,47,48,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,5],"42":[23,68,26,26,57,19,20,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,5],"43":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"44":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"45":[62,63,64,64,67,47,48,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,5],"46":[23,68,26,26,52,53,54,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,55,56,56,56,57,5],"47":[58,59,34,34,60,8,36,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"48":[58,59,34,34,3,8,4,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,61,3,3,3,60,5],"49":[62,63,64,64,45,47,65,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,66,45,45,45,67,5],"50":[5,9,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"51":[70,24,24,24,71,5,6,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,5],"52":[32,0,0,0,72,5,6,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,5],"53":[73,0,0,0,72,5,74,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"54":[32,0,0,0,72,5,6,3,8,8,8,4,3,8,8,8,4,3,8,8,8,4,3,8,8,8,4,3,8,8,8,4,3,8,8,8,4,3,8,8,8,4,5],"55":[32,0,0,0,72,5,6,3,8,8,8,4,3,8,8,8,4,3,8,8,8,4,3,8,8,8,4,3,8,8,8,4,3,8,8,8,4,3,8,8,8,4,5],"56":[42,43,43,43,75,5,6,76,8,8,8,4,76,8,8,8,4,76,8,8,8,4,76,8,8,8,4,76,8,8,8,4,76,8,8,8,4,76,8,8,8,4,5],"57":[5,9,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"58":[5,9,5,5,5,5,77,78,8,8,8,4,78,8,8,8,4,78,8,8,8,4,78,8,8,8,4,78,8,8,8,4,78,8,8,8,4,78,8,8,8,4,0],"59":[5,9,5,5,5,5,77,79,8,8,8,4,79,8,8,8,4,79,8,8,8,4,79,8,8,8,4,79,8,8,8,4,79,8,8,8,4,79,8,8,8,4,80],"60":[5,9,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,5],"61":[5,9,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"62":[5,9,5,5,81,3,82,7,8,8,8,4,3,83,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"63":[5,9,5,5,84,84,84,7,8,8,8,4,3,84,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"64":[5,9,5,5,84,84,84,7,8,8,8,4,3,84,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"65":[5,9,5,5,84,84,84,7,8,8,8,4,3,84,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"66":[5,9,5,5,85,85,85,7,8,8,8,4,3,85,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"67":[5,9,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"68":[5,9,86,5,5,5,5,5,5,5,5,5,82,17,87,82,17,87,82,17,87,82,17,87,82,17,87,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"69":[5,9,86,5,5,5,5,5,5,5,5,5,88,53,54,88,53,54,88,53,54,88,53,54,88,53,54,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"70":[89,90,91,92,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,4,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89],"71":[5,9,93,3,17,17,87,7,8,8,8,4,3,8,4,3,8,4,76,8,4,94,8,4,94,8,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"72":[5,9,84,37,0,0,33,7,8,8,8,4,3,8,4,3,8,4,76,8,4,94,8,4,94,8,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"73":[5,9,84,37,0,0,33,7,8,8,8,4,3,8,4,3,8,4,76,8,4,94,8,4,94,8,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"74":[5,9,84,37,0,0,33,7,8,8,8,4,3,8,4,3,8,4,76,8,4,94,8,4,94,8,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"75":[5,9,84,88,53,53,54,7,8,8,8,4,3,8,4,3,8,4,76,8,4,94,8,4,94,8,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"76":[95,96,85,97,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,4,98,8,4,98,8,4,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95],"77":[89,90,91,92,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,4,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89],"78":[5,9,99,7,8,8,4,100,8,8,8,8,8,8,8,8,8,8,8,8,4,76,8,8,8,8,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"79":[101,102,103,8,8,8,4,104,8,8,8,8,8,8,8,8,8,8,8,8,4,105,8,8,8,8,4,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101]},"static":[[1,1,"Principle"],[1,3,"P'"],[1,5,"=COUNTIF(E10:G49,\"*P'*\")"],[1,7,"Project Name:"],[1,8,"Bamboo Hill Residence"],[2,1,"Service"],[2,3,"S'"],[2,5,"=COUNTIF(E10:G49,\"*S'*\")"],[2,7,"Date of Assessment:"],[2,8,"18/11/2026"],[3,1,"Circulation"],[3,3,"C'"],[3,5,"=COUNTIF(E10:G49,\"*C'*\")"],[5,8,"FLOOR"],[5,13,"WALL"],[5,18,"CEILING"],[5,23,"DOOR"],[5,28,"WINDOW"],[5,33,"COMPONENT"],[5,38,"M&E"],[6,1,"Assessors"],[6,4,":"],[6,5,"1.Fatin Hazwani"],[6,8,"Finishing"],[6,9,"Alignment and Eveness"],[6,10,"Crack and Damages"],[6,11,"Hollowness"],[6,12,"Jointing"],[6,13,"Finishing"],[6,14,"Alignment and Eveness"],[6,15,"Crack and Damages"],[6,16,"Hollowness"],[6,17,"Jointing"],[6,18,"Finishing"],[6,19,"Alignment and Eveness"],[6,20,"Crack and Damages"],[6,21,"Roughness"],[6,22,"Jointing"],[6,23,"Joints & Gap"],[6,24,"Alignment and Eveness"],[6,25,"Material and Damages"],[6,26,"Functionality"],[6,27,"Accessories Defect"],[6,28,"Joints & Gap"],[6,29,"Alignment and Eveness"],[6,30,"Material and Damages"],[6,31,"Functionality"],[6,32,"Accessories Defect"],[6,33,"Joints & Gap"],[6,34,"Alignment and Eveness"],[6,35,"Material and Damages"],[6,36,"Functionality"],[6,37,"Accessories Defect"],[6,38,"Joints & Gap"],[6,39,"Alignment and Eveness"],[6,40,"Material and Damages"],[6,41,"Functionality"],[6,42,"Accessories Defect"],[7,4,":"],[7,5,"2. Nur Iwani"],[8,4,":"],[8,5,"3. Nurazam"],[51,1,"TOTAL SCORING:"],[51,7,"No. of Ticks:"],[51,8,"=COUNTIF(H10:H49,\"*\u221a*\")"],[51,9,"=COUNTIF(I10:I49,\"*\u221a*\")"],[51,10,"=COUNTIF(J10:J49,\"*\u221a*\")"],[51,11,"=COUNTIF(K10:K49,\"*\u221a*\")"],[51,12,"=COUNTIF(L10:L49,\"*\u221a*\")"],[51,13,"=COUNTIF(M10:M49,\"*\u221a*\")"],[51,14,"=COUNTIF(N10:N49,\"*\u221a*\")"],[51,15,"=COUNTIF(O10:O49,\"*\u221a*\")"],[51,16,"=COUNTIF(P10:P49,\"*\u221a*\")"],[51,17,"=COUNTIF(Q10:Q49,\"*\u221a*\")"],[51,18,"=COUNTIF(R10:R49,\"*\u221a*\")"],[51,19,"=COUNTIF(S10:S49,\"*\u221a*\")"],[51,20,"=COUNTIF(T10:T49,\"*\u221a*\")"],[51,21,"=COUNTIF(U10:U49,\"*\u221a*\")"],[51,22,"=COUNTIF(V10:V49,\"*\u221a*\")"],[51,23,"=COUNTIF(W10:W49,\"*\u221a*\")"],[51,24,"=COUNTIF(X10:X49,\"*\u221a*\")"],[51,25,"=COUNTIF(Y10:Y49,\"*\u221a*\")"],[51,26,"=COUNTIF(Z10:Z49,\"*\u221a*\")"],[51,27,"=COUNTIF(AA10:AA49,\"*\u221a*\")"],[51,28,"=COUNTIF(AB10:AB49,\"*\u221a*\")"],[51,29,"=COUNTIF(AC10:AC49,\"*\u221a*\")"],[51,30,"=COUNTIF(AD10:AD49,\"*\u221a*\")"],[51,31,"=COUNTIF(AE10:AE49,\"*\u221a*\")"],[51,32,"=COUNTIF(AF10:AF49,\"*\u221a*\")"],[51,33,"=COUNTIF(AG10:AG49,\"*\u221a*\")"],[51,34,"=COUNTIF(AH10:AH49,\"*\u221a*\")"],[51,35,"=COUNTIF(AI10:AI49,\"*\u221a*\")"],[51,36,"=COUNTIF(AJ10:AJ49,\"*\u221a*\")"],[51,37,"=COUNTIF(AK10:AK49,\"*\u221a*\")"],[51,38,"=COUNTIF(AL10:AL49,\"*\u221a*\")"],[51,39,"=COUNTIF(AM10:AM49,\"*\u221a*\")"],[51,40,"=COUNTIF(AN10:AN49,\"*\u221a*\")"],[51,41,"=COUNTIF(AO10:AO49,\"*\u221a*\")"],[51,42,"=COUNTIF(AP10:AP49,\"*\u221a*\")"],[52,7,"No. of Checks:"],[52,8,"=COUNTIF(H10:H49,\"*X*\")+H51"],[52,9,"=COUNTIF(I10:I49,\"*X*\")+I51"],[52,10,"=COUNTIF(J10:J49,\"*X*\")+J51"],[52,11,"=COUNTIF(K10:K49,\"*X*\")+K51"],[52,12,"=COUNTIF(L10:L49,\"*X*\")+L51"],[52,13,"=COUNTIF(M10:M49,\"*X*\")+M51"],[52,14,"=COUNTIF(N10:N49,\"*X*\")+N51"],[52,15,"=COUNTIF(O10:O49,\"*X*\")+O51"],[52,16,"=COUNTIF(P10:P49,\"*X*\")+P51"],[52,17,"=COUNTIF(Q10:Q49,\"*X*\")+Q51"],[52,18,"=COUNTIF(R10:R49,\"*X*\")+R51"],[52,19,"=COUNTIF(S10:S49,\"*X*\")+S51"],[52,20,"=COUNTIF(T10:T49,\"*X*\")+T51"],[52,21,"=COUNTIF(U10:U49,\"*X*\")+U51"],[52,22,"=COUNTIF(V10:V49,\"*X*\")+V51"],[52,23,"=COUNTIF(W10:W49,\"*X*\")+W51"],[52,24,"=COUNTIF(X10:X49,\"*X*\")+X51"],[52,25,"=COUNTIF(Y10:Y49,\"*X*\")+Y51"],[52,26,"=COUNTIF(Z10:Z49,\"*X*\")+Z51"],[52,27,"=COUNTIF(AA10:AA49,\"*X*\")+AA51"],[52,28,"=COUNTIF(AB10:AB49,\"*X*\")+AB51"],[52,29,"=COUNTIF(AC10:AC49,\"*X*\")+AC51"],[52,30,"=COUNTIF(AD10:AD49,\"*X*\")+AD51"],[52,31,"=COUNTIF(AE10:AE49,\"*X*\")+AE51"],[52,32,"=COUNTIF(AF10:AF49,\"*X*\")+AF51"],[52,33,"=COUNTIF(AG10:AG49,\"*X*\")+AG51"],[52,34,"=COUNTIF(AH10:AH49,\"*X*\")+AH51"],[52,35,"=COUNTIF(AI10:AI49,\"*X*\")+AI51"],[52,36,"=COUNTIF(AJ10:AJ49,\"*X*\")+AJ51"],[52,37,"=COUNTIF(AK10:AK49,\"*X*\")+AK51"],[52,38,"=COUNTIF(AL10:AL49,\"*X*\")+AL51"],[52,39,"=COUNTIF(AM10:AM49,\"*X*\")+AM51"],[52,40,"=COUNTIF(AN10:AN49,\"*X*\")+AN51"],[52,41,"=COUNTIF(AO10:AO49,\"*X*\")+AO51"],[52,42,"=COUNTIF(AP10:AP49,\"*X*\")+AP51"],[53,1,"=AQ59"],[54,7,"No. of Compliance:"],[54,8,"=SUM(H51:L51)"],[54,13,"=SUM(M51:Q51)"],[54,18,"=SUM(R51:V51)"],[54,23,"=SUM(W51:AA51)"],[54,28,"=SUM(AB51:AF51)"],[54,33,"=SUM(AG51:AK51)"],[54,38,"=SUM(AL51:AP51)"],[55,7,"No. of Checks:"],[55,8,"=SUM(H52:L52)"],[55,13,"=SUM(M52:Q52)"],[55,18,"=SUM(R52:V52)"],[55,23,"=SUM(W52:AA52)"],[55,28,"=SUM(AB52:AF52)"],[55,33,"=SUM(AG52:AK52)"],[55,38,"=SUM(AL52:AP52)"],[56,7,"Total Scoring:"],[56,8,"=H54/H55"],[56,13,"=M54/M55"],[56,18,"=R54/R55"],[56,23,"=W54/W55"],[56,28,"=AB54/AB55"],[56,33,"=AG54/AG55"],[56,38,"=AL54/AL55"],[58,7,"Weightage Score"],[58,8,25.45],[58,13,25.45],[58,18,11.31],[58,23,11.31],[58,28,11.31],[58,33,11.31],[58,38,3.86],[59,7,"Score"],[59,8,"=H58*H56"],[59,13,"=M58*M56"],[59,18,"=R58*R56"],[59,23,"=W58*W56"],[59,28,"=AB58*AB56"],[59,33,"=AG58*AG56"],[59,38,"=AL58*AL56"],[59,43,"=SUM(H59:AP59)/100"],[62,5,"Notes (CONQUAS 6 : 2005)"],[62,6,":"],[62,7,"Floors (16 points)"],[62,8,"Finishing"],[62,13,3.2],[62,14,"=M62+M63+M64+M65+M66"],[63,8,"Alignment & Evenness"],[63,13,3.2],[64,8,"Crack & Damages"],[64,13,3.2],[65,8,"Hollowness"],[65,13,3.2],[66,8,"Jointing"],[66,13,3.2],[68,13,"No. of Compliance"],[68,16,"No. of Checks"],[68,19,"Percentage %"],[68,22,"Weightage"],[68,25,"Weighted Score"],[70,3,"1.0"],[70,4,"ARCHITECTURAL WORKS"],[71,3,"1.1"],[71,4,"Floors"],[71,8,"Finishing"],[71,13,"=H51"],[71,16,"=H52"],[71,19,"=M71/P71"],[71,22,"=M62"],[71,25,"=S71*V71"],[72,8,"Alignment and Eveness"],[72,13,"=I51"],[72,16,"=I52"],[72,19,"=M72/P72"],[72,22,"=M63"],[72,25,"=S72*V72"],[73,8,"Crack & Damages"],[73,13,"=J51"],[73,16,"=J52"],[73,19,"=M73/P73"],[73,22,"=M64"],[73,25,"=S73*V73"],[74,8,"Hollowness"],[74,13,"=K51"],[74,16,"=K52"],[74,19,"=M74/P74"],[74,22,"=M65"],[74,25,"=S74*V74"],[75,8,"Jointing"],[75,13,"=L51"],[75,16,"=L52"],[75,19,"=M75/P75"],[75,22,"=M66"],[75,25,"=S75*V75"],[76,22,"=SUM(V71:X75)"],[76,25,"=SUM(Y71:AA75)"],[77,3,"2.0"],[77,4,"CALCULATION"],[78,3,"2.1"],[78,4,"Floors"],[78,22,"=Y76/V76"],[79,8,"TOTAL SCORE"],[79,22,"=SUM(V78:AA78)/1"]],"merges":["P68:R69","E13:G13","E31:G31","O6:O9","H54:L54","E40:G40","V74:X74","A30:A33","AB54:AF54","AA6:AA9","W5:AA5","E15:G15","R59:V59","H74:L74","H56:L56","W55:AA55","C1:D1","P75:R75","E26:G26","AD6:AD9","AF6:AF9","E7:G7","E16:G16","A18:A21","AP6:AP9","Y76:AA76","E18:G18","H66:L66","L6:L9","H75:L75","N6:N9","A10:A13","A22:A25","W58:AA58","N62:N66","E42:G42","A51:E52","S68:U69","A34:A37","D78:G78","E35:G35","H5:L5","E44:G44","C3:D3","E20:G20","E28:G28","AB55:AF55","D71:G75","M55:Q55","U6:U9","M75:O75","W6:W9","E30:G30","M5:Q5","AG6:AG9","AI6:AI9","H58:L58","E6:G6","E46:G46","A53:E56","H73:L73","AG59:AK59","M72:O72","E32:G32","AL56:AP56","E41:G41","A46:A49","E47:G47","M71:O71","E43:G43","T6:T9","E24:G24","E33:G33","A38:A41","S71:U71","AL58:AP58","E8:G8","E17:G17","Z6:Z9","Y74:AA74","AB6:AB9","V72:X72","R5:V5","S73:U73","P72:R72","AN6:AN9","M58:Q58","E10:G10","AL6:AL9","E19:G19","F62:F66","D77:AA77","AG54:AK54","AL59:AP59","D76:U76","H78:U78","E9:G9","E34:G34","H6:H9","J6:J9","D70:AA70","AG56:AK56","E36:G36","E11:G11","H59:L59","E45:G45","H64:L64","M6:M9","H1:Q1","Y6:Y9","E62:E66","AB56:AF56","E22:G22","A26:A29","E37:G37","V71:X71","Q6:Q9","A42:A45","S75:U75","P74:R74","W59:AA59","E12:G12","A14:A17","S6:S9","E21:G21","AC6:AC9","H65:L65","Y72:AA72","AE6:AE9","R56:V56","S72:U72","V73:X73","AO6:AO9","E14:G14","G62:G66","E23:G23","Y71:AA71","AL54:AP54","V79:AA79","AG5:AK5","M73:O73","Y73:AA73","M56:Q56","AG55:AK55","V68:X69","M59:Q59","H63:L63","AB58:AF58","AB5:AF5","M74:O74","H55:L55","P6:P9","R6:R9","C79:G79","M68:O69","E49:G49","E27:G27","Y68:AA69","M54:Q54","V75:X75","S74:U74","W54:AA54","AB59:AF59","X6:X9","V6:V9","E25:G25","AH6:AH9","AJ6:AJ9","G3:Q3","R55:V55","C71:C76","P71:R71","H79:U79","C2:D2","W56:AA56","H72:L72","Y75:AA75","R54:V54","P73:R73","AL5:AP5","AK6:AK9","AM6:AM9","A6:C9","V76:X76","AL55:AP55","E39:G39","H62:L62","H2:Q2","E48:G48","H71:L71","AG58:AK58","I6:I9","K6:K9","R58:V58","E29:G29","V78:AA78","E38:G38"],"heights":{"1":15.0,"2":15.0,"3":15.0,"4":4.5,"5":14.25,"6":30.0,"7":30.0,"8":30.0,"9":30.0,"10":14.25,"11":14.25,"12":14.25,"13":14.25,"14":14.25,"15":14.25,"16":14.25,"17":14.25,"18":14.25,"19":14.25,"20":14.25,"21":14.25,"22":14.25,"23":14.25,"24":14.25,"25":14.25,"26":14.25,"27":14.25,"28":14.25,"29":14.25,"30":14.25,"31":14.25,"32":14.25,"33":14.25,"34":14.25,"35":14.25,"36":14.25,"37":14.25,"38":14.25,"39":14.25,"40":14.25,"41":14.25,"42":14.25,"43":14.25,"44":14.25,"45":14.25,"46":14.25,"47":14.25,"48":14.25,"49":14.25,"50":4.5,"51":14.25,"52":14.25,"53":4.5,"54":14.25,"55":14.25,"56":15.75,"57":4.5,"58":15.75,"59":15.75,"60":15.75,"61":15.75,"62":15.0,"63":15.0,"64":15.75,"65":14.25,"66":14.25,"67":14.25,"68":14.25,"69":14.25,"70":14.25,"71":14.25,"72":14.25,"73":14.25,"74":14.25,"75":14.25,"76":14.25,"77":14.25,"78":14.25,"79":14.25},"samples":{"A":[{"name":"KITCHEN","type":"S'","g":[true,true,true,true,false,true,true]},{"name":"DINING","type":"P'","g":[true,true,true,false,false,false,true]},{"name":"LIVING","type":"P'","g":[true,true,true,true,false,false,true]},{"name":"BEDROOM 1","type":"P'","g":[true,true,true,true,true,false,true]},{"name":"BATHROOM 1","type":"S'","g":[true,true,true,true,true,true,true]},{"name":"BEDROOM 2","type":"P'","g":[true,true,true,true,true,false,true]}],"B":[{"name":"KITCHEN","type":"S'","g":[true,true,true,true,false,true,true]},{"name":"DINING","type":"P'","g":[true,true,true,false,false,false,true]},{"name":"LIVING","type":"P'","g":[true,true,true,true,false,false,true]},{"name":"BEDROOM 1","type":"P'","g":[true,true,true,true,true,false,true]},{"name":"BATHROOM 1","type":"S'","g":[true,true,true,true,true,true,true]},{"name":"BEDROOM 2","type":"P'","g":[true,true,true,true,true,false,true]},{"name":"BATHROOM 2","type":"S'","g":[true,true,true,true,true,true,true]},{"name":"PASSAGEWAY","type":"C'","g":[true,true,true,false,false,false,true]}],"C":[{"name":"KITCHEN","type":"S'","g":[true,true,true,true,true,true,true]},{"name":"YARD","type":"S'","g":[true,true,true,true,false,true,true]},{"name":"DINING","type":"P'","g":[true,true,true,false,false,false,true]},{"name":"LIVING","type":"P'","g":[true,true,true,true,false,false,true]},{"name":"BEDROOM 1","type":"P'","g":[true,true,true,true,true,false,true]},{"name":"BATHROOM 1","type":"S'","g":[true,true,true,true,true,true,true]},{"name":"BEDROOM 2","type":"P'","g":[true,true,true,true,true,false,true]},{"name":"BATHROOM 2","type":"S'","g":[true,true,true,true,true,true,true]},{"name":"BEDROOM 3","type":"P'","g":[true,true,true,true,true,false,true]},{"name":"PASSAGEWAY","type":"C'","g":[true,true,true,false,false,false,true]}]},"heads":["Finishing","Alignment and Eveness","Crack and Damages","Hollowness","Jointing","Finishing","Alignment and Eveness","Crack and Damages","Hollowness","Jointing","Finishing","Alignment and Eveness","Crack and Damages","Roughness","Jointing","Joints & Gap","Alignment and Eveness","Material and Damages","Functionality","Accessories Defect","Joints & Gap","Alignment and Eveness","Material and Damages","Functionality","Accessories Defect","Joints & Gap","Alignment and Eveness","Material and Damages","Functionality","Accessories Defect","Joints & Gap","Alignment and Eveness","Material and Damages","Functionality","Accessories Defect"]};const HIST=[{"unit":"C-10-01","date":"2026-11-23","assessors":["Fatin","Nur Iwani","Nurazam"],"locs":[{"name":"YARD","type":"S'","na":[false,false,false,false,true,false,false],"r1":"11110011110111101010.....1111111011","r2":"01111"},{"name":"KITCHEN","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01010011101111011011011111001101111","r2":"01010"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"110001101101011...............11111","r2":"01011"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"01010111101101001111..........01111","r2":"11011"},{"name":"PASSAGE WAY","type":"C'","na":[false,false,false,true,true,true,false],"r1":"111100111111011...............01111","r2":"01111"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111001011111100101001110.....01111","r2":"01011"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01110011100101000011011110111011111","r2":"11100"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111001011011100001001111.....01111","r2":"01110"},{"name":"BATHROOM 2","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01110111100111100111010111101101011","r2":"11100"},{"name":"BEDROOM 3","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111001010011100101001010.....01111","r2":"01010"}]},{"unit":"C-10-04","date":"2026-11-23","assessors":["Fatin","Nur Iwani","Nurazam"],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,true,false,false],"r1":"01110011100001111010.....1001011111","r2":"11110"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"011100111111100...............11111","r2":"01111"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"01010011101110001011..........01111","r2":"01110"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111001110011000101100111.....01111","r2":"01110"},{"name":"BATHROOM","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01110111100010101010110110111101111","r2":"11100"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111001110111001101001011.....01111","r2":"11110"}]},{"unit":"C-10-05","date":"2026-11-23","assessors":["Fatin","Nur Iwani","Nurazam"],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,true,false,false],"r1":"01110011110111011010.....0011101111","r2":"01110"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"111100111110010...............01111","r2":"01011"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"01010011100111001011..........01110","r2":"01011"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111001110011101101001000.....01111","r2":"11110"},{"name":"BATHROOM","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11110011100010010010010110111100011","r2":"11110"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0110001110101101001001100.....01111","r2":"01111"}]},{"unit":"C-10-06","date":"2026-10-22","assessors":["Ayuni","Gan Wei Jian",""],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,true,false,false],"r1":"11110111101111011011.....0111101111","r2":"01110"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"111100111011110...............01111","r2":"11110"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"01110111101111001111..........01111","r2":"01110"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1011001110111101101101111.....01111","r2":"01110"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11110011111111001111111111101111111","r2":"01111"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111001110111100111101111.....01011","r2":"01110"}]},{"unit":"C-10-07","date":"2026-11-24","assessors":["Fatin Hazwani","Nur Iwani","Nurazam"],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,true,false,false],"r1":"01010010110111001010.....0101001111","r2":"01010"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"111100101101111...............01111","r2":"01111"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"11010011100101001101..........01111","r2":"01010"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111001110011100101001011.....01011","r2":"01010"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11100111000111001010011111111001111","r2":"11010"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1101001111011000001101110.....01111","r2":"01011"}]},{"unit":"C-10-08","date":"2026-10-22","assessors":["Ayuni","Gan Wei Jian",""],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11110011101111011011011110001111011","r2":"01110"},{"name":"YARD","type":"S'","na":[false,false,false,false,true,false,false],"r1":"11110111111111011011.....0101101111","r2":"11111"},{"name":"DINING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"11110011101111011011..........11111","r2":"01110"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"01110111111111101011..........01111","r2":"11111"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0101001010111101101101010.....01111","r2":"01010"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01110111100101001111011111101111111","r2":"11110"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111001010011111111101111.....01111","r2":"11110"},{"name":"BATHROOM 2","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01110011100111001111111111101111111","r2":"11111"},{"name":"BEDROOM 3","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111001110111111111101111.....01111","r2":"01010"}]},{"unit":"C-10-09","date":"2026-11-24","assessors":["Fatin Hazwani","Nur Iwani","Nurazam"],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11010010100111101010010100001001011","r2":"01110"},{"name":"YARD","type":"S'","na":[false,false,false,false,true,false,false],"r1":"01101111101111101011.....1111101011","r2":"11110"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"011101111101011...............01111","r2":"11110"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"01110011101111001101..........11011","r2":"01110"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111001110011100101001111.....01111","r2":"01011"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01111111010111100011011111111111111","r2":"11101"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111001010011100101001111.....01111","r2":"01011"},{"name":"BATHROOM 2","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11110011100011001011111110111101011","r2":"11110"},{"name":"BEDROOM 3","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111001010011101111001110.....01111","r2":"01110"},{"name":"PASSAGEWAY","type":"C'","na":[false,false,false,true,true,true,false],"r1":"111100111111111...............11111","r2":"01111"}]},{"unit":"C-10-10","date":"2026-10-22","assessors":["Ayuni","Gan Wei Jian",""],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,true,false,false],"r1":"01100111101111011011.....0111101111","r2":"11110"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"111100111011110...............01111","r2":"11110"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"11110011101111001111..........01110","r2":"01110"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1101001010011101101101111.....11111","r2":"01110"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01110111110111001111111111101111111","r2":"10110"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111001110011101111101111.....11111","r2":"01110"},{"name":"BATHROOM 2","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01110011111111001011111111101111111","r2":"01111"}]},{"unit":"C-10-11","date":"2026-10-22","assessors":["Afrina","Nur Iwani",""],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,true,false,false],"r1":"11110111101111011111.....0001101111","r2":"01110"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"111100111111110...............11111","r2":"11111"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"01111111111111001110..........01011","r2":"01011"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0101001110111101001101111.....01111","r2":"01010"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11110011100111010111111111110111110","r2":"01110"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111001111011100111100111.....01111","r2":"01111"},{"name":"BATHROOM 2","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01110111000101000011111111101111010","r2":"11111"}]},{"unit":"C-10-12","date":"2026-11-25","assessors":["Fatin Hazwani","Nur Iwani","Nurazam"],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11100011111111111111111111111111111","r2":"01110"},{"name":"YARD","type":"S'","na":[false,false,false,false,true,false,false],"r1":"01100111100101101010.....1111111011","r2":"11111"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"110100111101110...............11111","r2":"01110"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"01110010100111101110..........11111","r2":"01110"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0101001010011100101101110.....01111","r2":"01011"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11110011100111011011111110111111111","r2":"11100"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111001010011110001001110.....01111","r2":"01010"},{"name":"BATHROOM 2","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11100011000111010011010111111111111","r2":"01111"},{"name":"BEDROOM 3","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111000110011100101101110.....01111","r2":"01110"},{"name":"PASSAGEWAY","type":"C'","na":[false,false,false,true,true,true,false],"r1":"011001111011111...............11111","r2":"01110"}]},{"unit":"C-10-13","date":"2026-11-25","assessors":["Fatin Hazwani","Nur Iwani","Nurazam"],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,true,false,false],"r1":"11110111100111011011.....0001111111","r2":"01111"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"011100111111110...............11111","r2":"01111"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"11010011111111001101..........01111","r2":"11111"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111001010011100001101110.....01111","r2":"01011"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01111011110111000011111111110111111","r2":"01110"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111001011011101101001110.....01111","r2":"01110"}]},{"unit":"C-10-14","date":"2026-11-25","assessors":["Fatin Hazwani","Nur Iwani","Nurazam"],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,true,false,false],"r1":"11010011111101011010.....0101101111","r2":"01110"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"011100111111010...............01110","r2":"01111"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"01110011100111001101..........01111","r2":"01111"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111001110011100101001011.....01111","r2":"01110"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11110111100111000010011110111111111","r2":"01110"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111001111011110101001010.....01111","r2":"01111"}]},{"unit":"C-10-15","date":"2026-10-22","assessors":["Afrina","Nur Iwani",""],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,true,false,false],"r1":"11110011111111001011.....0101101100","r2":"11111"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"111100111001111...............00111","r2":"11111"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"11110111101111001111..........11111","r2":"01011"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111011011010110011101111.....01111","r2":"01111"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11110111100111000011111111111111111","r2":"11111"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111001110111101101101111.....11011","r2":"01011"}]},{"unit":"C-10-18","date":"2026-11-26","assessors":["Fatin Hazwani","Nur Iwani","Nurazam"],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01110010101110011010010110101111111","r2":"01110"},{"name":"YARD","type":"S'","na":[false,false,false,false,true,false,false],"r1":"11110111101110101010.....1111001111","r2":"01110"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"011100101101110...............11011","r2":"00111"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"01110011101111101011..........01011","r2":"01110"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111000011111000001101110.....01010","r2":"01110"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01110011101110110011011111101101111","r2":"11110"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111001110111001001001110.....01111","r2":"01010"},{"name":"BATHROOM 2","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01110111101110000010011111101101011","r2":"01110"},{"name":"BEDROOM 3","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111001110111000011001110.....01111","r2":"01111"},{"name":"PASSAGEWAY","type":"C'","na":[false,false,false,true,true,true,false],"r1":"011100111011110...............11111","r2":"11110"}]},{"unit":"C-09-19","date":"2026-11-26","assessors":["Fatin Hazwani","Nur Iwani","Nurazam"],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11010011100011001010010110001001111","r2":"01110"},{"name":"YARD","type":"S'","na":[false,false,false,false,true,false,false],"r1":"11101011101111011010.....1111101010","r2":"01111"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"011100111101010...............01111","r2":"01110"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"01011011100111001111..........01011","r2":"01010"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111001011011100101001010.....01111","r2":"01111"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"00110011100111000011011111111011111","r2":"11111"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111001110011100101001110.....01111","r2":"00110"},{"name":"BATHROOM 2","type":"S'","na":[false,false,false,false,false,false,false],"r1":"01111011000111001010011110101111111","r2":"11110"},{"name":"BEDROOM 3","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1111000010011100101101111.....01111","r2":"01110"},{"name":"PASSAGEWAY","type":"C'","na":[false,false,false,true,true,true,false],"r1":"111110111111111...............11111","r2":"11111"}]},{"unit":"C-10-21","date":"2026-10-22","assessors":["Afrina","Nur Iwani",""],"locs":[{"name":"KITCHEN","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11110011111111011111010110101101111","r2":"01111"},{"name":"YARD","type":"S'","na":[false,false,false,false,true,false,false],"r1":"01101011111111001011.....1101101111","r2":"01111"},{"name":"DINING","type":"P'","na":[false,false,false,true,true,true,false],"r1":"100111111011110...............01111","r2":"01111"},{"name":"LIVING","type":"P'","na":[false,false,false,false,true,true,false],"r1":"01011011111111001101..........01111","r2":"01110"},{"name":"BEDROOM 1","type":"P'","na":[false,false,false,false,false,true,false],"r1":"1101001011111100010101111.....01111","r2":"01111"},{"name":"BATHROOM 1","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11110011100111010111111111110101111","r2":"11101"},{"name":"BEDROOM 2","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0101001111011101011101111.....01111","r2":"01110"},{"name":"BATHROOM 2","type":"S'","na":[false,false,false,false,false,false,false],"r1":"11110111111101110011111111110111111","r2":"11101"},{"name":"BEDROOM 3","type":"P'","na":[false,false,false,false,false,true,false],"r1":"0111101111111101101101111.....01111","r2":"01111"}]}];</script>
+<script>/* BHR QA/QC core: model, scoring, formula evaluator, xlsx writer.  Needs globals DATA (template) */
+const Core = (() => {
+  const GROUPS = ['FLOOR', 'WALL', 'CEILING', 'DOOR', 'WINDOW', 'COMPONENT', 'M&E'];
+  const GW = [25.45, 25.45, 11.31, 11.31, 11.31, 11.31, 3.86];
+  const PAL = ['FBD3E0', 'E3D7F7', 'D3E7FA', 'FFF3BF', 'F6D9F0', 'D7DDF8', 'FFE9B8'];
+  const NA_FILL = 'E4E0E8';
+
+  /* ---------- helpers ---------- */
+  const colL = n => { let s = ''; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - m - 1) / 26 | 0; } return s; };
+  const colN = s => s.split('').reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const serial = iso => { const [y, m, d] = iso.split('-').map(Number); return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1899, 11, 30)) / 864e5); };
+  const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
+
+  /* ---------- model ---------- */
+  function newLoc(t) { return { name: t.name, type: t.type, na: t.g.map(x => !x), r1: Array(35).fill(''), r2: Array(5).fill('') }; }
+  function newUnit(sample, info) {
+    return Object.assign({
+      id: uid(), sample, unit: '', date: (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })(), project: 'Bamboo Hill Residence', assessors: ['', '', '']
+    }, info, { locs: DATA.samples[sample].map(newLoc) });
+  }
+  function fromHist(h) {
+    const dec = s => [...s].map(ch => ch === '1' ? '√' : ch === '0' ? 'X' : '');
+    return {
+      id: uid(), sample: h.locs.length >= 10 ? 'C' : h.locs.length >= 8 ? 'B' : 'A', unit: h.unit, date: h.date, project: 'Bamboo Hill Residence',
+      assessors: h.assessors, imported: true,
+      locs: h.locs.map(l => ({ name: l.name, type: l.type, na: l.na, r1: dec(l.r1), r2: dec(l.r2) }))
+    };
+  }
+  function colStats(u) {
+    const tk = Array(35).fill(0), ck = Array(35).fill(0);
+    for (const l of u.locs) for (let g = 0; g < 7; g++) {
+      if (l.na[g]) continue;
+      for (let i = 0; i < 5; i++) {
+        const c = g * 5 + i;
+        for (const v of g === 1 ? [l.r1[c], l.r2[i]] : [l.r1[c]]) { if (v === '√') { tk[c]++; ck[c]++; } else if (v === 'X') ck[c]++; }
+      }
+    }
+    return { tk, ck };
+  }
+  function score(u) {
+    const { tk, ck } = colStats(u);
+    let total = 0, filled = 0, sum = 0, complete = true;
+    const groups = GROUPS.map((name, g) => {
+      let comp = 0, chk = 0;
+      for (let i = 0; i < 5; i++) { comp += tk[g * 5 + i]; chk += ck[g * 5 + i]; }
+      const ratio = chk ? comp / chk : null;
+      if (ratio === null) complete = false; else sum += GW[g] * ratio;
+      return { name, comp, chk, ratio, w: GW[g], pts: ratio === null ? 0 : GW[g] * ratio };
+    });
+    for (const l of u.locs) for (let g = 0; g < 7; g++) {
+      if (l.na[g]) continue;
+      for (let i = 0; i < 5; i++) {
+        const vs = g === 1 ? [l.r1[g * 5 + i], l.r2[i]] : [l.r1[g * 5 + i]];
+        for (const v of vs) { total++; if (v) filled++; }
+      }
+    }
+    return { groups, score: sum / 100, total, filled, complete, tk, ck };
+  }
+  const CRIT = DATA.heads;
+  function locScore(l) {
+    let t = 0, c = 0;
+    for (let g = 0; g < 7; g++) if (!l.na[g]) for (let i = 0; i < 5; i++) for (const v of g === 1 ? [l.r1[g * 5 + i], l.r2[i]] : [l.r1[g * 5 + i]]) { if (v === '√') { t++; c++; } else if (v === 'X') c++; }
+    return { t, c, r: c ? t / c : null };
+  }
+  function defects(u) { // list of X
+    const out = [];
+    u.locs.forEach(l => { for (let g = 0; g < 7; g++) { if (l.na[g]) continue; for (let i = 0; i < 5; i++) {
+      if (l.r1[g * 5 + i] === 'X') out.push({ loc: l.name, group: GROUPS[g], g, crit: CRIT[g * 5 + i], wall: g === 1 ? 'Wall 1' : '' });
+      if (g === 1 && l.r2[i] === 'X') out.push({ loc: l.name, group: GROUPS[g], g, crit: CRIT[g * 5 + i], wall: 'Wall 2' });
+    } } });
+    return out;
+  }
+  function sheetName(unit, used) {
+    let n = String(unit || 'UNIT').replace(/[\[\]:*?\/\\\-\s]/g, '').slice(0, 31) || 'UNIT';
+    let k = n, i = 2; while (used.has(k.toLowerCase())) k = n.slice(0, 28) + '_' + i++;
+    used.add(k.toLowerCase()); return k;
+  }
+
+  /* ---------- sheet + evaluator ---------- */
+  class Sheet {
+    constructor(name) { this.name = name; this.cells = new Map(); this.merges = []; this.cols = []; this.rowH = {}; }
+    set(r, c, o) { const k = r * 1000 + c; const p = this.cells.get(k) || {}; this.cells.set(k, Object.assign(p, o)); }
+    get(r, c) { return this.cells.get(r * 1000 + c); }
+  }
+  function evaluateAll(sheets) {
+    const byName = new Map(sheets.map(s => [s.name.toLowerCase(), s]));
+    const ERR = e => ({ e });
+    const isE = v => v && typeof v === 'object' && v.e;
+    const memo = new Map();
+    function cellVal(sh, r, c) {
+      const cell = sh.get(r, c); if (!cell) return null;
+      if (cell.f === undefined) return cell.v === undefined ? null : cell.v;
+      const key = sh.name + '!' + r + ':' + c;
+      if (memo.has(key)) return memo.get(key);
+      memo.set(key, ERR('#REF!'));
+      const v = evalF(sh, cell.f); memo.set(key, v); cell.cv = v; return v;
+    }
+    function evalF(sh, f) {
+      const re = /\s*(?:([A-Za-z]+)\(|("[^"]*")|(?:('[^']+'|[A-Za-z0-9_]+)!)?\$?([A-Z]{1,3})\$?(\d+)(?::\$?([A-Z]{1,3})\$?(\d+))?|(\d+\.?\d*)|([+\-*\/(),]))/y;
+      const toks = []; let m; re.lastIndex = 0;
+      while (re.lastIndex < f.length && (m = re.exec(f))) {
+        if (m[1]) toks.push({ t: 'fn', v: m[1].toUpperCase() });
+        else if (m[2]) toks.push({ t: 'str', v: m[2].slice(1, -1) });
+        else if (m[4]) toks.push({ t: 'ref', sh: m[3] ? m[3].replace(/^'|'$/g, '') : null, a: [colN(m[4]), +m[5]], b: m[6] ? [colN(m[6]), +m[7]] : null });
+        else if (m[8]) toks.push({ t: 'num', v: parseFloat(m[8]) });
+        else toks.push({ t: 'op', v: m[9] });
+      }
+      let p = 0;
+      const peek = () => toks[p], next = () => toks[p++];
+      const num = v => isE(v) ? v : v === null || v === '' ? 0 : typeof v === 'number' ? v : (isNaN(+v) ? ERR('#VALUE!') : +v);
+      function rangeVals(t) {
+        const s = t.sh ? byName.get(t.sh.toLowerCase()) : sh; if (!s) return [ERR('#REF!')];
+        const out = []; const b = t.b || t.a;
+        for (let r = t.a[1]; r <= b[1]; r++) for (let c = t.a[0]; c <= b[0]; c++) out.push(cellVal(s, r, c));
+        return out;
+      }
+      function expr() { let a = term(); while (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) { const o = next().v; const b = term(); const x = num(a), y = num(b); a = isE(x) ? x : isE(y) ? y : o === '+' ? x + y : x - y; } return a; }
+      function term() { let a = unary(); while (peek() && peek().t === 'op' && (peek().v === '*' || peek().v === '/')) { const o = next().v; const b = unary(); const x = num(a), y = num(b); a = isE(x) ? x : isE(y) ? y : o === '*' ? x * y : (y === 0 ? ERR('#DIV/0!') : x / y); } return a; }
+      function unary() { if (peek() && peek().t === 'op' && peek().v === '-') { next(); const v = num(unary()); return isE(v) ? v : -v; } return primary(); }
+      function primary() {
+        const t = next(); if (!t) return ERR('#VALUE!');
+        if (t.t === 'num') return t.v; if (t.t === 'str') return t.v;
+        if (t.t === 'ref') { if (t.b) return rangeVals(t); const s = t.sh ? byName.get(t.sh.toLowerCase()) : sh; return s ? cellVal(s, t.a[1], t.a[0]) : ERR('#REF!'); }
+        if (t.t === 'op' && t.v === '(') { const v = expr(); next(); return v; }
+        if (t.t === 'fn') {
+          const args = []; if (peek().v !== ')') { args.push(expr()); while (peek().v === ',') { next(); args.push(expr()); } } next();
+          if (t.v === 'SUM' || t.v === 'AVERAGE') {
+            const nums = []; for (const a of args) for (const v of (Array.isArray(a) ? a : [a])) { if (isE(v)) return v; if (typeof v === 'number') nums.push(v); }
+            if (t.v === 'SUM') return nums.reduce((x, y) => x + y, 0); return nums.length ? nums.reduce((x, y) => x + y, 0) / nums.length : ERR('#DIV/0!');
+          }
+          if (t.v === 'COUNTIF') {
+            const pat = String(args[1]); const rx = new RegExp('^' + pat.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$', 'i');
+            return args[0].filter(v => v !== null && v !== '' && !isE(v) && rx.test(String(v))).length;
+          }
+        }
+        return ERR('#NAME?');
+      }
+      try { const v = expr(); return Array.isArray(v) ? v[0] : v; } catch (e) { return ERR('#VALUE!'); }
+    }
+    for (const s of sheets) for (const [k, c] of s.cells) if (c.f !== undefined) cellVal(s, Math.floor(k / 1000), k % 1000);
+  }
+
+  /* ---------- styles + xlsx ---------- */
+  class StyleBook {
+    constructor(font) { this.font = font; this.fonts = []; this.fills = []; this.borders = []; this.nf = []; this.xfs = []; this.map = new Map(); this.idx = { f: new Map(), fi: new Map(), b: new Map(), n: new Map() };
+      this.get({}); }
+    pick(list, mp, key, make) { if (!mp.has(key)) { mp.set(key, list.length); list.push(make()); } return mp.get(key); }
+    get(s) {
+      const key = JSON.stringify(s); if (this.map.has(key)) return this.map.get(key);
+      const font = this.pick(this.fonts, this.idx.f, [s.bold ? 1 : 0, s.sz || 11, s.color || ''].join('|'), () => `<font>${s.bold ? '<b/>' : ''}<sz val="${s.sz || 11}"/>${s.color ? `<color rgb="FF${s.color}"/>` : '<color theme="1"/>'}<name val="${this.font}"/><family val="2"/></font>`);
+      const fill = s.fill ? this.pick(this.fills, this.idx.fi, s.fill, () => `<fill><patternFill patternType="solid"><fgColor rgb="FF${s.fill}"/><bgColor indexed="64"/></patternFill></fill>`) + 2 : 0;
+      const bd = [s.l, s.r, s.t, s.b].map(x => x || '').join('|');
+      const border = bd === '|||' ? 0 : this.pick(this.borders, this.idx.b, bd, () => { const e = (n, v) => v ? `<${n} style="${v}"><color auto="1"/></${n}>` : `<${n}/>`; return `<border>${e('left', s.l)}${e('right', s.r)}${e('top', s.t)}${e('bottom', s.b)}<diagonal/></border>`; }) + 1;
+      let numFmt = 0; const f = s.fmt || 'General';
+      if (f === '0.00%') numFmt = 10; else if (f === '0.00') numFmt = 2; else if (f === '@') numFmt = 49; else if (f !== 'General') numFmt = 164 + this.pick(this.nf, this.idx.n, f, () => f);
+      const al = (s.h || s.v || s.wrap || s.rot) ? `<alignment${s.h ? ` horizontal="${s.h}"` : ''}${s.v ? ` vertical="${s.v}"` : ''}${s.wrap ? ' wrapText="1"' : ''}${s.rot ? ` textRotation="${s.rot}"` : ''}/>` : '';
+      const xf = `<xf numFmtId="${numFmt}" fontId="${font}" fillId="${fill}" borderId="${border}" xfId="0"${numFmt ? ' applyNumberFormat="1"' : ''} applyFont="1"${fill ? ' applyFill="1"' : ''}${border ? ' applyBorder="1"' : ''}${al ? ' applyAlignment="1">' + al + '</xf>' : '/>'}`;
+      this.xfs.push(xf); this.map.set(key, this.xfs.length - 1); return this.xfs.length - 1;
+    }
+    xml() {
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+        (this.nf.length ? `<numFmts count="${this.nf.length}">${this.nf.map((f, i) => `<numFmt numFmtId="${164 + i}" formatCode="${esc(f)}"/>`).join('')}</numFmts>` : '') +
+        `<fonts count="${this.fonts.length}">${this.fonts.join('')}</fonts>` +
+        `<fills count="${this.fills.length + 2}"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${this.fills.join('')}</fills>` +
+        `<borders count="${this.borders.length + 1}"><border><left/><right/><top/><bottom/><diagonal/></border>${this.borders.join('')}</borders>` +
+        `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>` +
+        `<cellXfs count="${this.xfs.length}">${this.xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+    }
+  }
+  function sheetXml(sh, sb, opts = {}) {
+    const rows = new Map();
+    for (const [k, c] of sh.cells) { const r = Math.floor(k / 1000), cc = k % 1000; if (!rows.has(r)) rows.set(r, []); rows.get(r).push([cc, c]); }
+    let maxR = 0, maxC = 0; let body = '';
+    for (const r of [...rows.keys(), ...Object.keys(sh.rowH).map(Number)].filter((x, i, a) => a.indexOf(x) === i).sort((a, b) => a - b)) {
+      const list = (rows.get(r) || []).sort((a, b) => a[0] - b[0]); maxR = Math.max(maxR, r);
+      const h = sh.rowH[r]; body += `<row r="${r}"${h ? ` ht="${h}" customHeight="1"` : ''}>`;
+      for (const [c, o] of list) {
+        maxC = Math.max(maxC, c); const ref = colL(c) + r; const s = sb.get(o.s || {});
+        if (o.f !== undefined) {
+          const v = opts.noCache ? undefined : o.cv; let t = '', val = '';
+          if (v && typeof v === 'object') { t = ' t="e"'; val = `<v>${v.e}</v>`; } else if (typeof v === 'string') { t = ' t="str"'; val = `<v>${esc(v)}</v>`; } else if (typeof v === 'number') val = `<v>${v}</v>`;
+          body += `<c r="${ref}" s="${s}"${t}><f>${esc(o.f)}</f>${val}</c>`;
+        } else if (typeof o.v === 'number') body += `<c r="${ref}" s="${s}"><v>${o.v}</v></c>`;
+        else if (o.v !== undefined && o.v !== null && o.v !== '') body += `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(o.v)}</t></is></c>`;
+        else body += `<c r="${ref}" s="${s}"/>`;
+      }
+      body += '</row>';
+    }
+    const cols = sh.cols.map(c => `<col min="${c[0]}" max="${c[1]}" width="${c[2]}" customWidth="1"/>`).join('');
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${colL(maxC || 1)}${maxR || 1}"/><sheetViews><sheetView workbookViewId="0"${opts.first ? ' tabSelected="1"' : ''}${sh.noGrid ? ' showGridLines="0"' : ''}/></sheetViews><sheetFormatPr defaultRowHeight="15"/>${cols ? `<cols>${cols}</cols>` : ''}<sheetData>${body}</sheetData>${sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>` : ''}<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+  }
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zip(files) {
+    const enc = new TextEncoder(); const parts = [], cen = []; let off = 0;
+    for (const f of files) {
+      const name = enc.encode(f.name), raw = typeof f.data === 'string' ? enc.encode(f.data) : f.data, crc = crc32(raw), data = f.comp || raw, meth = f.comp ? 8 : 0;
+      const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, meth, true); h.setUint16(10, 0, true); h.setUint16(12, 0x5A21, true);
+      h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, raw.length, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, meth, true); c.setUint16(12, 0, true); c.setUint16(14, 0x5A21, true);
+      c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, raw.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+      cen.push(new Uint8Array(c.buffer), name); off += 30 + name.length + data.length;
+    }
+    let cl = 0; for (const x of cen) cl += x.length;
+    const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cl, true); e.setUint32(16, off, true);
+    const all = [...parts, ...cen, new Uint8Array(e.buffer)]; const out = new Uint8Array(off + cl + 22); let p = 0; for (const x of all) { out.set(x, p); p += x.length; } return out;
+  }
+
+  /* ---------- build sheets ---------- */
+  function baseSpec(sid) { const d = DATA.styles[sid - 1]; if (!sid || !d) return {}; const s = {}; ['l', 'r', 't', 'b'].forEach(k => { if (d[k]) s[k] = d[k]; }); if (d.bold) s.bold = 1; if (d.sz !== 11) s.sz = d.sz; if (d.h) s.h = d.h; if (d.v) s.v = d.v; if (d.wrap) s.wrap = 1; if (d.rot) s.rot = d.rot; if (d.fmt !== 'General') s.fmt = d.fmt; return s; }
+
+  function buildUnitSheet(name, u, o) {
+    const sh = new Sheet(name), th = o.theme;
+    const fillAt = (r1, c1, r2, c2, hex) => { for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) { const k = r * 1000 + c; const cell = sh.cells.get(k); if (cell) cell.s = Object.assign({}, cell.s, { fill: hex }); else sh.set(r, c, { s: { fill: hex } }); } };
+    // styles grid
+    for (let r = 1; r <= 79; r++) for (let c = 1; c <= 43; c++) {
+      const gr = r >= 10 && r <= 49 ? 10 + (r - 10) % 4 : r; const sid = DATA.grid[gr][c - 1]; if (sid) sh.set(r, c, { s: baseSpec(sid) });
+    }
+    for (const [r, c, v] of DATA.static) { if ((r === 1 && c === 8) || (r === 2 && c === 8) || (r >= 6 && r <= 8 && c === 5)) continue; if (typeof v === 'string' && v[0] === '=') sh.set(r, c, { f: v.slice(1) }); else sh.set(r, c, { v }); }
+    const [a1, a2, a3] = u.assessors;
+    sh.set(1, 8, { v: u.project }); sh.set(2, 8, { v: serial(u.date), s: Object.assign({}, sh.get(2, 8).s, { fmt: 'dd/mm/yyyy' }) });
+    [a1, a2, a3].forEach((a, i) => { if (a) sh.set(6 + i, 5, { v: (i === 1 ? '2. ' : i === 2 ? '3. ' : '1.') + a }); });
+    const cached = {};
+    u.locs.slice(0, 10).forEach((l, i) => {
+      const r0 = 10 + 4 * i;
+      sh.set(r0, 1, { v: i + 1 }); sh.set(r0, 2, { v: 'Block/ Unit' }); sh.set(r0, 4, { v: ':' });
+      if (i === 0) sh.set(r0, 5, { v: u.unit }); else sh.set(r0, 5, { f: 'E10' });
+      sh.set(r0 + 1, 2, { v: 'Location' }); sh.set(r0 + 1, 4, { v: ':' }); sh.set(r0 + 1, 5, { v: l.name });
+      sh.set(r0 + 2, 2, { v: 'Location Type' }); sh.set(r0 + 2, 4, { v: ':' }); sh.set(r0 + 3, 4, { v: ':' });
+      for (let g = 0; g < 7; g++) {
+        if (l.na[g]) { fillAt(r0, 8 + 5 * g, r0 + 3, 12 + 5 * g, NA_FILL); continue; }
+        for (let k = 0; k < 5; k++) {
+          const put = (rr, cc, v) => { if (!v) return; const cell = sh.get(rr, cc) || {}; sh.set(rr, cc, { v, s: Object.assign({}, cell.s, th ? { color: v === 'X' ? 'B03A6B' : '2D6A9F' } : {}) }); };
+          put(r0, 8 + 5 * g + k, l.r1[5 * g + k]); if (g === 1) put(r0 + 1, 8 + 5 + k, l.r2[k]);
+        }
+      }
+      sh.set(r0 + 2, 5, { v: l.type });
+      if (th) fillAt(r0, 1, r0 + 3, 1, 'FDE8EF');
+    });
+    sh.merges = DATA.merges.slice();
+    Object.entries(DATA.heights).forEach(([r, h]) => sh.rowH[r] = h);
+    sh.cols = [[1, 1, 4.27], [2, 2, 10.82], [3, 3, 6.73], [4, 4, 15.73], [5, 5, 12], [6, 6, 2.73], [7, 7, 21.54], [8, 42, 4.73], [43, 43, 9.09]];
+    sh.sampleLocs = u.locs.length;
+    if (th) {
+      for (let g = 0; g < 7; g++) fillAt(5, 8 + 5 * g, 9, 12 + 5 * g, PAL[g]);
+      fillAt(6, 1, 9, 3, PAL[1]); fillAt(51, 1, 56, 5, PAL[0]); fillAt(51, 7, 52, 7, 'F6F1FC'); fillAt(54, 7, 56, 7, 'F6F1FC'); fillAt(58, 7, 59, 7, 'FFF9DB');
+      fillAt(68, 13, 69, 27, PAL[1]); fillAt(70, 4, 70, 27, PAL[2]); fillAt(77, 4, 77, 27, PAL[2]); fillAt(79, 8, 79, 27, PAL[3]);
+      fillAt(1, 7, 2, 7, 'F6F1FC');
+    }
+    return sh;
+  }
+  function buildOverall(entries, o) {
+    const sh = new Sheet('Overall'); sh.noGrid = true;
+    const b = { l: 'thin', r: 'thin', t: 'thin', b: 'thin' };
+    sh.set(1, 1, { v: o.project.toUpperCase() + ' PROJECT', s: { bold: 1, sz: 22, h: 'center', v: 'center' } });
+    sh.set(3, 1, { v: `QA/QC ASSESSMENT SCORE (${o.level})`, s: { bold: 1, sz: 14, h: 'center', v: 'center' } });
+    sh.merges = ['A1:E1', 'A3:E3'];
+    ['NO.', 'ASSESSMENT DATE', 'LEVEL', 'SCORE'].forEach((t, i) => sh.set(6, 2 + i, { v: t, s: Object.assign({ bold: 1, sz: 14, h: 'center', v: 'center', wrap: 1 }, b, o.theme ? { fill: PAL[1] } : { fill: 'F7CAAC' }) }));
+    entries.forEach((e, i) => {
+      const r = 7 + i, q = `'${e.sheet}'`;
+      const s = Object.assign({ sz: 14, h: 'center', v: 'center' }, b);
+      sh.set(r, 2, { v: i + 1, s }); sh.set(r, 3, { f: `${q}!H2`, s: Object.assign({}, s, { fmt: 'dd/mm/yyyy' }) });
+      sh.set(r, 4, { v: e.unit, s }); sh.set(r, 5, { f: `${q}!A53`, s: Object.assign({}, s, { fmt: '0.00%' }) });
+      sh.rowH[r] = 28.5;
+    });
+    if (entries.length > 1) {
+      const r = 8 + entries.length, s = Object.assign({ sz: 14, h: 'center', v: 'center', bold: 1 }, b, o.theme ? { fill: PAL[3] } : {});
+      sh.set(r, 2, { v: '', s }); sh.set(r, 3, { v: '', s }); sh.set(r, 4, { v: 'AVERAGE', s });
+      sh.set(r, 5, { f: `AVERAGE(E7:E${6 + entries.length})`, s: Object.assign({}, s, { fmt: '0.00%' }) }); sh.rowH[r] = 28.5;
+    }
+    sh.rowH[1] = 28.5; sh.rowH[3] = 18.5; sh.rowH[6] = 37;
+    sh.cols = [[1, 1, 2.27], [2, 2, 16], [3, 3, 17.73], [4, 4, 25.82], [5, 5, 25.27]];
+    return sh;
+  }
+  function buildFiles(units, o = {}) {
+    o = Object.assign({ theme: true, level: 'TC L10', project: units[0] ? units[0].project : 'Bamboo Hill Residence' }, o);
+    const used = new Set(['overall']); const entries = [], sheets = [];
+    units.forEach(u => { const n = sheetName(u.unit, used); entries.push({ sheet: n, unit: u.unit }); sheets.push(buildUnitSheet(n, u, o)); });
+    const overall = buildOverall(entries, o); const all = [overall, ...sheets];
+    evaluateAll(all);
+    const sb = new StyleBook(o.theme ? 'Century Gothic' : 'Calibri');
+    const xmls = all.map((s, i) => sheetXml(s, sb, { first: i === 0, noCache: o.noCache }));
+    const files = [
+      { name: '[Content_Types].xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${all.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>` },
+      { name: '_rels/.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+      { name: 'xl/workbook.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${all.map((s, i) => `<sheet name="${esc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+      { name: 'xl/_rels/workbook.xml.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${all.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${all.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+      { name: 'xl/styles.xml', data: sb.xml() },
+      ...xmls.map((x, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: x }))
+    ];
+    return files;
+  }
+  async function deflate(str) {
+    const cs = new Blob([str]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    return new Uint8Array(await new Response(cs).arrayBuffer());
+  }
+  const buildWorkbook = (u, o) => zip(buildFiles(u, o));
+  async function buildWorkbookAsync(u, o) {
+    const files = buildFiles(u, o);
+    try { for (const f of files) f.comp = await deflate(f.data); } catch (e) { files.forEach(f => delete f.comp); }
+    return zip(files);
+  }
+  return { GROUPS, GW, PAL, CRIT, uid, newUnit, newLoc, fromHist, score, locScore, defects, colStats, buildWorkbook, buildWorkbookAsync, sheetName };
+})();
+
+</script>
+<script>/* BHR QA/QC UI */
+(() => {
+  const { GROUPS, GW, CRIT } = Core;
+  const KEY = 'bhr-qaqc-v1';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pct = (x, d = 1) => x === null || x === undefined ? '–' : (x * 100).toFixed(d) + '%';
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const SYM = { '': '·', '√': '✓', 'X': '✕' };
+  const NEXT = { '': '√', '√': 'X', 'X': '' };
+  const TYPE_NAME = { "P'": 'Principle', "S'": 'Service', "C'": 'Circulation' };
+
+  let S = { units: [], cur: null, view: 'mula', st: { level: 'TC L10', project: 'Bamboo Hill Residence', assessors: ['', '', ''], theme: true }, draft: { sample: 'C', unit: '', date: today() }, sel: null };
+  try { const raw = localStorage.getItem(KEY); if (raw) { const p = JSON.parse(raw); S = Object.assign(S, p, { view: 'mula' }); S.draft = Object.assign({ sample: 'C', unit: '', date: today() }, S.draft, { date: today() }); } } catch (e) { }
+  let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify({ units: S.units, cur: S.cur, st: S.st, draft: S.draft })); } catch (e) { } }, 250); };
+  const cur = () => S.units.find(u => u.id === S.cur);
+  const app = $('#app');
+
+  function toast(msg, kind) { const t = $('#toast'); t.textContent = msg; t.className = 'show ' + (kind || ''); clearTimeout(toast.t); toast.t = setTimeout(() => t.className = '', 4200); }
+
+  /* ---------- navigation ---------- */
+  function go(v) { S.view = v; try { history.replaceState(null, '', '#' + v); } catch (e) { } render(); window.scrollTo(0, 0); }
+  function renderNav() {
+    const items = [['mula', 'Mula'], ['borang', 'Borang'], ['rekod', 'Rekod'], ['analisis', 'Analisis']];
+    $('#nav').innerHTML = items.map(([k, t]) => `<button class="${S.view === k ? 'on' : ''}" data-go="${k}">${t}${k === 'rekod' ? `<i>${S.units.length}</i>` : ''}</button>`).join('');
+  }
+  function render() { renderNav(); ({ mula: vMula, borang: vBorang, rekod: vRekod, analisis: vAnalisis })[S.view](); }
+
+  /* ---------- MULA ---------- */
+  function vMula() {
+    const d = S.draft;
+    const cards = ['A', 'B', 'C'].map(k => {
+      const L = DATA.samples[k];
+      return `<label class="scard ${d.sample === k ? 'on' : ''}" data-k="${k}">
+        <input type="radio" name="sample" value="${k}" ${d.sample === k ? 'checked' : ''}>
+        <div class="sl">Sample Type</div><div class="sbig">${k}</div><div class="ssub">${L.length} lokasi</div>
+        <div class="chips">${L.map(l => `<span class="chip t${l.type[0]}">${esc(l.name)}</span>`).join('')}</div></label>`;
+    }).join('');
+    const exist = S.units.find(u => u.unit.trim().toLowerCase() === (d.unit || '').trim().toLowerCase());
+    const sheet = d.unit ? Core.sheetName(d.unit, new Set()) : 'C1022';
+    app.innerHTML = `
+      <div class="hero"><h1>Rekod Penilaian QA/QC</h1><p>${esc(S.st.project)} · pilih sample type, isi rekod, terus jana Excel.</p></div>
+      <section class="panel"><h2><span class="step">1</span> Pilih Sample Type</h2><div class="scards">${cards}</div>
+        <p class="hint">Senarai lokasi dan kotak yang berkenaan (selebihnya kelabu / N/A) ikut sample type dalam Excel kau.</p></section>
+      <section class="panel"><h2><span class="step">2</span> Maklumat Unit</h2>
+        <div class="grid2">
+          <label>No. Unit<input id="d-unit" value="${esc(d.unit)}" placeholder="cth: C-10-22" autocomplete="off"></label>
+          <label>Tarikh Assessment<input id="d-date" type="date" value="${esc(d.date)}"></label>
+          <label>Assessor 1<input data-as="0" value="${esc(S.st.assessors[0])}"></label>
+          <label>Assessor 2<input data-as="1" value="${esc(S.st.assessors[1])}"></label>
+          <label>Assessor 3<input data-as="2" value="${esc(S.st.assessors[2])}"></label>
+          <label>Nama Projek<input id="d-proj" value="${esc(S.st.project)}"></label>
+        </div>
+        <p class="hint">Sheet Excel akan dinamakan <b>${esc(sheet)}</b>. Nama assessor disimpan untuk unit seterusnya.</p>
+        ${exist ? `<p class="warn">Unit ini dah ada dalam rekod. <button class="link" data-open="${exist.id}">Buka rekod sedia ada</button></p>` : ''}
+        <div class="row"><button class="btn primary" id="start" ${d.unit.trim() ? '' : 'disabled'}>Mula isi rekod →</button>
+          ${S.cur && cur() ? `<button class="btn" data-go="borang">Sambung ${esc(cur().unit)}</button>` : ''}</div></section>`;
+  }
+
+  /* ---------- BORANG ---------- */
+  function cellHTML(i, g, k, row, v) {
+    const lab = CRIT[g * 5 + k];
+    return `<button class="cell s${v === '√' ? 'ok' : v === 'X' ? 'x' : 'e'}" data-i="${i}" data-g="${g}" data-k="${k}" data-row="${row}" title="${esc(GROUPS[g])} – ${esc(lab)}"><small>${esc(lab)}</small><span>${SYM[v]}</span></button>`;
+  }
+  function groupHTML(l, i, g) {
+    if (l.na[g]) return `<div class="grp na g${g}"><div class="gl"><b>${GROUPS[g]}</b></div><div class="nat">Tak berkenaan (N/A)</div><button class="mini" data-act="gon" data-i="${i}" data-g="${g}">Aktifkan</button></div>`;
+    const rows = g === 1 ? [1, 2] : [1];
+    return `<div class="grp g${g}">` + rows.map(row => `<div class="grow"><div class="gl"><b>${g === 1 ? 'WALL ' + (row === 1 ? '1' : '2') : GROUPS[g]}</b>
+      <span class="gb"><button class="mini" data-act="gall" data-i="${i}" data-g="${g}" data-row="${row}">✓ semua</button>${row === 1 ? `<button class="mini ghost" data-act="gna" data-i="${i}" data-g="${g}">N/A</button>` : ''}</span></div>
+      <div class="cells">${[0, 1, 2, 3, 4].map(k => cellHTML(i, g, k, row, row === 1 ? l.r1[g * 5 + k] : l.r2[k])).join('')}</div></div>`).join('') + `</div>`;
+  }
+  function locHTML(l, i) {
+    return `<section class="loc" data-i="${i}"><header><span class="num">${i + 1}</span>
+      <input class="lname" data-f="name" data-i="${i}" value="${esc(l.name)}" aria-label="Nama lokasi">
+      <select data-f="type" data-i="${i}" aria-label="Location type">${["P'", "S'", "C'"].map(t => `<option ${l.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+      <span class="ls" id="ls-${i}"></span>
+      <span class="la"><button class="mini" data-act="lall" data-i="${i}">✓ semua</button><button class="mini ghost" data-act="lclr" data-i="${i}">Kosongkan</button></span></header>
+      <div class="lbody">${[0, 1, 2, 3, 4, 5, 6].map(g => groupHTML(l, i, g)).join('')}</div></section>`;
+  }
+  function vBorang() {
+    const u = cur(); if (!u) { S.view = 'mula'; return render(); }
+    app.innerHTML = `
+      <div class="sumbar" id="sumbar"></div>
+      <details class="panel info"><summary>Maklumat unit · ${esc(u.unit)} · Sample ${u.sample}</summary>
+        <div class="grid2">
+          <label>No. Unit<input data-u="unit" value="${esc(u.unit)}"></label>
+          <label>Tarikh<input data-u="date" type="date" value="${esc(u.date)}"></label>
+          <label>Assessor 1<input data-u="a0" value="${esc(u.assessors[0])}"></label>
+          <label>Assessor 2<input data-u="a1" value="${esc(u.assessors[1])}"></label>
+          <label>Assessor 3<input data-u="a2" value="${esc(u.assessors[2])}"></label>
+          <label>Projek<input data-u="project" value="${esc(u.project)}"></label>
+        </div></details>
+      <p class="legend">Ketik kotak: <span class="lg e">·</span> belum isi → <span class="lg ok">✓</span> comply → <span class="lg x">✕</span> defect → kosong semula. Kotak kosong tidak dikira dalam Excel.</p>
+      ${u.locs.map(locHTML).join('')}
+      <div class="row end"><button class="btn primary" data-act="export1">⬇ Export Excel (unit ini)</button><button class="btn" data-go="rekod">Ke senarai rekod</button></div>`;
+    u.locs.forEach((_, i) => updLoc(i)); updSum();
+  }
+  function updLoc(i) { const u = cur(); const s = Core.locScore(u.locs[i]); const el = $('#ls-' + i); if (el) { el.textContent = s.c ? pct(s.r, 0) : '–'; el.className = 'ls ' + (s.r === null ? '' : s.r < .6 ? 'lo' : s.r < .75 ? 'mid' : 'hi'); } }
+  function updSum() {
+    const u = cur(); if (!u) return; const sc = Core.score(u); const el = $('#sumbar'); if (!el) return;
+    const prog = sc.total ? sc.filled / sc.total : 0;
+    el.innerHTML = `<div class="sb-l"><div class="sb-unit">${esc(u.unit || '(tiada no. unit)')}</div><div class="sb-sub">Sample ${u.sample} · ${esc(u.date)}</div></div>
+      <div class="sb-score"><div class="big">${pct(sc.score, 2)}</div><div class="sb-sub">${sc.filled < sc.total ? 'skor sementara' : 'skor akhir'}</div></div>
+      <div class="sb-prog"><div class="bar"><i style="width:${prog * 100}%"></i></div><div class="sb-sub">${sc.filled}/${sc.total} kotak diisi (${Math.round(prog * 100)}%)</div></div>
+      <div class="pills">${sc.groups.map((g, k) => `<span class="pill g${k}" title="${g.name}: ${g.comp}/${g.chk} × ${g.w}">${g.name === 'COMPONENT' ? 'COMP' : g.name}<b>${g.ratio === null ? '–' : Math.round(g.ratio * 100) + '%'}</b></span>`).join('')}</div>`;
+  }
+
+  /* ---------- REKOD ---------- */
+  function vRekod() {
+    const rows = S.units.map(u => { const s = Core.score(u); return `<tr><td><b>${esc(u.unit)}</b>${u.imported ? ' <span class="tag">import</span>' : ''}</td><td>${u.sample}</td><td>${esc(u.date)}</td><td class="num">${pct(s.score, 2)}</td>
+      <td><div class="bar sm"><i style="width:${s.total ? s.filled / s.total * 100 : 0}%"></i></div></td>
+      <td class="acts"><button class="mini" data-open="${u.id}">Buka</button><button class="mini" data-act="exp-one" data-id="${u.id}">Excel</button>
+      ${S.confirm === u.id ? `<button class="mini danger" data-act="del" data-id="${u.id}">Pasti padam?</button>` : `<button class="mini ghost" data-act="askdel" data-id="${u.id}">Padam</button>`}</td></tr>`; }).join('');
+    app.innerHTML = `<div class="hero sm"><h1>Rekod Tersimpan</h1><p>Semua unit dalam satu workbook: sheet <b>Overall</b> + satu sheet setiap unit.</p></div>
+      <section class="panel"><div class="grid2"><label>Tajuk level (Overall)<input id="s-level" value="${esc(S.st.level)}"></label>
+        <label class="chk"><input type="checkbox" id="s-theme" ${S.st.theme ? 'checked' : ''}> Tema pastel + Century Gothic dalam Excel</label></div>
+        <div class="row"><button class="btn primary" data-act="export-all" ${S.units.length ? '' : 'disabled'}>⬇ Export semua (${S.units.length} unit)</button>
+        <button class="btn" data-act="backup" ${S.units.length ? '' : 'disabled'}>Simpan backup (.json)</button>
+        <label class="btn file">Muat backup<input type="file" id="restore" accept=".json,application/json" hidden></label>
+        ${S.units.some(u => u.imported) ? '' : `<button class="btn" data-act="hist">Muat 16 unit dari Excel sedia ada</button>`}</div></section>
+      <section class="panel">${S.units.length ? `<div class="tw"><table><thead><tr><th>Unit</th><th>Type</th><th>Tarikh</th><th>Skor</th><th>Progress</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="empty">Belum ada rekod. Mula dari tab <b>Mula</b>, atau muat data sedia ada.</p>`}</section>
+      <p class="hint">Rekod disimpan dalam browser ini sahaja. Guna backup .json kalau nak pindah peranti.</p>`;
+  }
+
+  /* ---------- ANALISIS ---------- */
+  const heat = r => r === null ? '#E4E0E8' : r < .6 ? '#F4A6C4' : r < .75 ? '#F6DD7C' : '#9CC8F0';
+  const barRow = (label, r, extra = '', col) => `<div class="br"><div class="bl">${label}</div><div class="bt"><i style="width:${(r || 0) * 100}%;background:${col || heat(r)}"></i></div><div class="bv">${pct(r, 0)}${extra}</div></div>`;
+  function vAnalisis() {
+    const U = S.units;
+    if (!U.length) { app.innerHTML = `<div class="hero sm"><h1>Analisis</h1></div><section class="panel"><p class="empty">Belum ada data untuk dianalisis.</p><div class="row"><button class="btn" data-act="hist">Muat 16 unit dari Excel sedia ada</button><button class="btn primary" data-go="mula">Mula rekod baru</button></div></section>`; return; }
+    const sc = U.map(u => ({ u, s: Core.score(u) }));
+    const vals = sc.map(x => x.s.score), avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const best = sc.reduce((a, b) => b.s.score > a.s.score ? b : a), worst = sc.reduce((a, b) => b.s.score < a.s.score ? b : a);
+    // pooled
+    const tk = Array(35).fill(0), ck = Array(35).fill(0); U.forEach(u => { const c = Core.colStats(u); c.tk.forEach((v, i) => { tk[i] += v; ck[i] += c.ck[i]; }); });
+    const grp = GROUPS.map((n, g) => { let a = 0, b = 0; for (let i = 0; i < 5; i++) { a += tk[g * 5 + i]; b += ck[g * 5 + i]; } return { n, g, a, b, r: b ? a / b : null }; });
+    const crit = CRIT.map((n, i) => ({ g: Math.floor(i / 5), n, a: tk[i], b: ck[i], f: ck[i] - tk[i], fr: ck[i] ? (ck[i] - tk[i]) / ck[i] : 0 })).filter(c => c.b >= 5).sort((x, y) => y.fr - x.fr || y.f - x.f).slice(0, 8);
+    const byLoc = {}, byType = {};
+    U.forEach(u => u.locs.forEach(l => { const s = Core.locScore(l); const k = l.name.trim().toUpperCase().replace(/PASSAGE\s*WAY/, 'PASSAGEWAY'); (byLoc[k] = byLoc[k] || { t: 0, c: 0 }); byLoc[k].t += s.t; byLoc[k].c += s.c; (byType[l.type] = byType[l.type] || { t: 0, c: 0 }); byType[l.type].t += s.t; byType[l.type].c += s.c; }));
+    const locRows = Object.entries(byLoc).map(([k, v]) => ({ k, r: v.c ? v.t / v.c : null, c: v.c })).sort((a, b) => (a.r ?? 2) - (b.r ?? 2));
+    if (!S.sel || !U.find(u => u.id === S.sel)) S.sel = S.cur && cur() ? S.cur : U[0].id;
+    const su = U.find(u => u.id === S.sel), ss = Core.score(su), df = Core.defects(su);
+    const byL = {}; df.forEach(d => (byL[d.loc] = byL[d.loc] || []).push(d));
+    app.innerHTML = `<div class="hero sm"><h1>Analisis</h1><p>Berdasarkan ${U.length} unit · formula skor berwajaran ikut sample type.</p></div>
+      <div class="kpis"><div class="kpi k0"><small>Purata skor</small><b>${pct(avg, 2)}</b></div><div class="kpi k1"><small>Tertinggi</small><b>${pct(best.s.score, 2)}</b><em>${esc(best.u.unit)}</em></div>
+        <div class="kpi k2"><small>Terendah</small><b>${pct(worst.s.score, 2)}</b><em>${esc(worst.u.unit)}</em></div><div class="kpi k3"><small>Jumlah unit</small><b>${U.length}</b></div></div>
+      <section class="panel"><h2>Skor mengikut unit</h2><div class="uchart">${sc.map(x => `<div class="uc" title="${esc(x.u.unit)}: ${pct(x.s.score, 2)}"><div class="ucv">${Math.round(x.s.score * 100)}</div><div class="ucb"><i style="height:${x.s.score * 100}%;background:${heat(x.s.score)}"></i></div><div class="ucl">${esc(x.u.unit.replace(/^C-/, ''))}</div></div>`).join('')}</div>
+        <p class="hint heatkey"><i style="background:#F4A6C4"></i>&lt;60% <i style="background:#F6DD7C"></i>60–75% <i style="background:#9CC8F0"></i>≥75% (panduan warna sahaja)</p></section>
+      <div class="two"><section class="panel"><h2>Comply mengikut kategori</h2>${grp.map(x => barRow(`<span class="dot g${x.g}"></span>${x.n}`, x.r, `<small> ${x.a}/${x.b}</small>`, undefined)).join('')}<p class="hint">Berat: ${GROUPS.map((n, i) => n + ' ' + GW[i]).join(' · ')}</p></section>
+        <section class="panel"><h2>Item paling kerap gagal</h2>${crit.map(c => barRow(`<span class="dot g${c.g}"></span>${GROUPS[c.g]} · ${esc(c.n)}`, c.fr, `<small> ${c.f}/${c.b}</small>`, '#F4A6C4')).join('')}<p class="hint">Bar = % defect (✕). Minimum 5 semakan.</p></section></div>
+      <div class="two"><section class="panel"><h2>Mengikut lokasi <small>(terlemah dahulu)</small></h2>${locRows.map(x => barRow(esc(x.k), x.r, `<small> n=${x.c}</small>`)).join('')}</section>
+        <section class="panel"><h2>Mengikut location type</h2>${Object.entries(byType).map(([k, v]) => barRow(`<span class="chip t${k[0]}">${k}</span> ${TYPE_NAME[k] || ''}`, v.c ? v.t / v.c : null, `<small> n=${v.c}</small>`)).join('')}</section></div>
+      <section class="panel"><h2>Butiran satu unit</h2><label class="sel">Pilih unit <select id="a-sel">${U.map(u => `<option value="${u.id}" ${u.id === S.sel ? 'selected' : ''}>${esc(u.unit)} (${pct(Core.score(u).score, 1)})</option>`).join('')}</select></label>
+        <div class="two"><div>${ss.groups.map((g, k) => barRow(`<span class="dot g${k}"></span>${g.name}`, g.ratio, `<small> ${g.pts.toFixed(2)}/${g.w}</small>`)).join('')}</div>
+        <div>${su.locs.map(l => { const s = Core.locScore(l); return barRow(esc(l.name), s.r, `<small> ${s.c - s.t} ✕</small>`); }).join('')}</div></div>
+        <h3>Senarai defect (${df.length})</h3>${df.length ? Object.entries(byL).map(([k, a]) => `<div class="dl"><b>${esc(k)}</b> ${a.map(d => `<span class="df g${d.g}">${d.wall ? d.wall.toUpperCase() : d.group} · ${esc(d.crit)}</span>`).join('')}</div>`).join('') : '<p class="empty">Tiada defect direkod 🎉</p>'}</section>`;
+  }
+
+  /* ---------- export ---------- */
+  async function saveFile(name, bytes, mime) {
+    const blob = new Blob([bytes], { type: mime });
+    try { const dl = await claude.use('downloads'); if (dl) { try { await dl.save({ filename: name, data: blob }); return true; } catch (e) { if (e && /declin|cancel|abort/i.test(String(e.code || e.message))) return false; try { await dl.save({ filename: name, data: bytes }); return true; } catch (e2) { } } } } catch (e) { }
+    try { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); return true; } catch (e) { return false; }
+  }
+  const XMIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  async function exportUnits(list, fname) {
+    const bad = list.filter(u => !u.unit.trim()); if (bad.length) return toast('Isi No. Unit dahulu.', 'err');
+    toast('Menjana Excel…');
+    try {
+      const bytes = await Core.buildWorkbookAsync(list, { theme: S.st.theme, level: S.st.level, project: S.st.project });
+      const ok = await saveFile(fname, bytes, XMIME);
+      const empt = list.reduce((a, u) => { const s = Core.score(u); return a + s.total - s.filled; }, 0);
+      toast(ok ? `Excel siap: ${fname}${empt ? ` (${empt} kotak kosong tidak dikira)` : ''}` : 'Muat turun dibatalkan / disekat. Cuba lagi.', ok ? '' : 'err');
+    } catch (e) { toast('Gagal jana Excel: ' + e.message, 'err'); }
+  }
+  const stamp = () => today();
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', async e => {
+    const t = e.target.closest('button,label.scard,[data-go]'); if (!t) return;
+    if (t.dataset.go) return go(t.dataset.go);
+    if (t.classList.contains('scard')) { S.draft.sample = t.dataset.k; save(); return vMula(); }
+    if (t.dataset.open) { S.cur = t.dataset.open; save(); return go('borang'); }
+    if (t.id === 'start') {
+      const d = S.draft; const u = Core.newUnit(d.sample, { unit: d.unit.trim(), date: d.date || today(), project: S.st.project, assessors: [...S.st.assessors] });
+      S.units.push(u); S.cur = u.id; save(); return go('borang');
+    }
+    if (t.classList.contains('cell')) {
+      const u = cur(), i = +t.dataset.i, g = +t.dataset.g, k = +t.dataset.k, l = u.locs[i];
+      const arr = t.dataset.row === '2' ? l.r2 : l.r1, idx = t.dataset.row === '2' ? k : g * 5 + k;
+      arr[idx] = NEXT[arr[idx]]; const v = arr[idx];
+      t.className = 'cell s' + (v === '√' ? 'ok' : v === 'X' ? 'x' : 'e'); t.lastElementChild.textContent = SYM[v];
+      updLoc(i); updSum(); save(); return;
+    }
+    const act = t.dataset.act; if (!act) return;
+    const u = cur(), i = +t.dataset.i, g = +t.dataset.g;
+    const redo = () => { const y = window.scrollY; vBorang(); window.scrollTo(0, y); save(); };
+    if (act === 'gall') { const l = u.locs[i]; for (let k = 0; k < 5; k++) { if (t.dataset.row === '2') l.r2[k] = '√'; else l.r1[g * 5 + k] = '√'; } return redo(); }
+    if (act === 'gna') { const l = u.locs[i]; l.na[g] = true; for (let k = 0; k < 5; k++) { l.r1[g * 5 + k] = ''; if (g === 1) l.r2[k] = ''; } return redo(); }
+    if (act === 'gon') { u.locs[i].na[g] = false; return redo(); }
+    if (act === 'lall') { const l = u.locs[i]; for (let q = 0; q < 7; q++) if (!l.na[q]) for (let k = 0; k < 5; k++) { l.r1[q * 5 + k] = '√'; if (q === 1) l.r2[k] = '√'; } return redo(); }
+    if (act === 'lclr') { const l = u.locs[i]; l.r1 = Array(35).fill(''); l.r2 = Array(5).fill(''); return redo(); }
+    if (act === 'export1') return exportUnits([u], `BHR_QAQC_${u.unit.replace(/[^\w-]/g, '')}_${stamp()}.xlsx`);
+    if (act === 'exp-one') { const x = S.units.find(z => z.id === t.dataset.id); return exportUnits([x], `BHR_QAQC_${x.unit.replace(/[^\w-]/g, '')}_${stamp()}.xlsx`); }
+    if (act === 'export-all') return exportUnits(S.units, `BHR_QAQC_Assessment_${stamp()}.xlsx`);
+    if (act === 'askdel') { S.confirm = t.dataset.id; return vRekod(); }
+    if (act === 'del') { S.units = S.units.filter(x => x.id !== t.dataset.id); if (S.cur === t.dataset.id) S.cur = null; S.confirm = null; save(); renderNav(); return vRekod(); }
+    if (act === 'hist') { HIST.forEach(h => { if (!S.units.find(u => u.unit === h.unit && u.date === h.date)) S.units.push(Core.fromHist(h)); }); save(); toast(`${HIST.length} unit dimuat (formula berwajaran sample type).`); return render(); }
+    if (act === 'backup') { const b = new TextEncoder().encode(JSON.stringify({ units: S.units, st: S.st })); return saveFile(`BHR_QAQC_backup_${stamp()}.json`, b, 'application/json'); }
+  });
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'd-unit') { S.draft.unit = t.value; save(); const b = $('#start'); if (b) b.disabled = !t.value.trim(); }
+    else if (t.id === 'd-date') { S.draft.date = t.value; save(); }
+    else if (t.id === 'd-proj') { S.st.project = t.value; save(); }
+    else if (t.dataset.as !== undefined) { S.st.assessors[+t.dataset.as] = t.value; save(); }
+    else if (t.id === 's-level') { S.st.level = t.value; save(); }
+    else if (t.dataset.u) { const u = cur(), f = t.dataset.u; if (f[0] === 'a' && f.length === 2) u.assessors[+f[1]] = t.value; else u[f] = t.value; if (f === 'unit' || f === 'date') updSum(); save(); }
+    else if (t.dataset.f) { const l = cur().locs[+t.dataset.i]; l[t.dataset.f] = t.value; save(); }
+  });
+  document.addEventListener('change', async e => {
+    const t = e.target;
+    if (t.id === 'd-unit') vMula();
+    if (t.id === 's-theme') { S.st.theme = t.checked; save(); }
+    if (t.id === 'a-sel') { S.sel = t.value; vAnalisis(); }
+    if (t.id === 'restore' && t.files[0]) {
+      try { const p = JSON.parse(await t.files[0].text()); if (!Array.isArray(p.units)) throw 0; S.units = p.units; if (p.st) S.st = Object.assign(S.st, p.st); S.cur = null; save(); toast(`Backup dimuat (${S.units.length} unit).`); render(); } catch (err) { toast('Fail backup tidak sah.', 'err'); }
+    }
+  });
+  const h0 = (location.hash || '').slice(1); if (['borang', 'rekod', 'analisis'].includes(h0) && (h0 !== 'borang' || cur())) S.view = h0;
+  render();
+})();
+</script>
+</body></html>
